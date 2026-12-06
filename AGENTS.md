@@ -61,7 +61,7 @@ Malformed YAML — most often an unquoted `: ` inside `description` — makes th
 
 ## Cross-linking
 
-There are two families, each with a front door that carries a routing table in both its `SKILL.md` and `README.md`. `functional-architecture` is the door for the code-shape skills. `architect` is the door for the design skills: `arena`, `interrogate`, `tdd`, `strong-typescript`, `no-comments` and `claims-check`. A door's README keeps its routing table under a `## The front door of N` heading, where N counts the routed skills plus the door itself, and has no second table listing the same skills.
+There are two families, each with a front door that carries a routing table in both its `SKILL.md` and `README.md`. `functional-architecture` is the door for the code-shape skills. `architect` is the door for the design skills: `arena`, `interrogate`, `tdd`, `strong-typescript`, `no-comments`, `claims-check`, `prune-tests` and `agent-context`. A door's README keeps its routing table under a `## The front door of N` heading, where N counts the routed skills plus the door itself, and has no second table listing the same skills.
 
 **When adding a skill, add a row to its family's door** and update that door's "front door of N" heading, or the new skill is undiscoverable from the entry point. Families are declared once, in `FAMILIES` at the top of `scripts/check-skills.mjs`: `doorOf` maps a skill to its door, a skill with no entry is checked against `defaultDoor` (`functional-architecture`), and `null` marks a skill no door routes to. A new design skill needs one line there, moving a skill means changing its one value, and a new family starts with the first entry that names its door. Add a reciprocal link in the new skill's "Where to go next".
 
