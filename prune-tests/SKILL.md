@@ -1,9 +1,9 @@
 ---
-name: test-hygiene
+name: prune-tests
 description: "Judge and prune an existing test suite: find the tests that cannot fail, the ones that repeat another test under a new name, the ones nobody will ever run, and the ones that pass without checking anything, then rank what is safe to remove or rewrite. Use this skill when asked to dedupe or clean up tests, when a suite is slow or noisy and someone asks which tests earn their place, when a test file has far more cases than its feature, when a test was never seen failing, when tests only check that a mock was called, when it.skip or describe.skip has been sitting in the suite for months, or when someone says 'prune the suite', 'are these tests any good', 'find duplicate tests', 'test hygiene', 'why did this test never fail', 'does this test test anything'. Covers the five kinds of weak test (duplicate, overlapping, tautological, dead, low-value), the two-edit check applied to a whole suite, why a regression test added by a fix commit is never pruned on looks alone, and why a prune is a change of its own, reported first and reviewed apart from feature work. Not for writing a new test, which is tdd."
 ---
 
-# Test hygiene
+# Prune tests
 
 A suite is only as strong as its weakest tests look. Every test that cannot fail still costs run time, still shows up green in the count, and still tells the next reader that the behaviour it names is covered. Pruning is how the count starts meaning something again.
 

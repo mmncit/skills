@@ -75,7 +75,7 @@ Name the failing-before run and what it printed, the passing-after run, each del
 | A test that needs a stub for `fetch` or the clock before it can run | `effects-as-values` |
 | A whole class of test cases that types could make impossible instead | `strong-typescript` |
 | A "covered by tests" line in the PR to check against what was actually seen failing | `claims-check` |
-| A whole suite to judge or prune, rather than one test to write | `test-hygiene` |
+| A whole suite to judge or prune, rather than one test to write | `prune-tests` |
 
 ## When NOT to use it
 

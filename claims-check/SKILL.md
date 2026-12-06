@@ -66,7 +66,7 @@ The check found two casts left at `parser.ts:41` and `parser.ts:77`, so the firs
 | A "covered by tests" claim with no test seen failing | `tdd` |
 | The decision log and design notes a design pass produced | `architect` |
 | Comments in the code, which are claims too and go stale the same way | `no-comments` |
-| A PR that prunes tests, whose "no coverage lost" needs the same check | `test-hygiene` |
+| A PR that prunes tests, whose "no coverage lost" needs the same check | `prune-tests` |
 | Context files and memories, which are claims an agent acts on every session | `agent-context` |
 
 ## When NOT to use it

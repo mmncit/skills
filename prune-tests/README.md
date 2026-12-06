@@ -1,4 +1,4 @@
-# test-hygiene
+# prune-tests
 
 A skill for judging and pruning a test suite that already exists. It finds the tests that cannot fail, the ones that repeat another test under a new name, the skipped ones nobody will run again, and the ones that pass without checking anything, then ranks what is safe to remove or rewrite.
 

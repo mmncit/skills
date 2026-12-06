@@ -23,7 +23,7 @@ const FAMILIES = {
     "no-comments": "architect",
     "strong-typescript": "architect",
     "claims-check": "architect",
-    "test-hygiene": "architect",
+    "prune-tests": "architect",
     "agent-context": "architect",
     "react-state": null,
   },
