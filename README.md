@@ -4,7 +4,7 @@ Fifteen agent skills for designing, writing and refactoring TypeScript, in two f
 
 The code-shape family, eight skills, is about the code itself: turning procedures into composed functions, modelling data so impossible states stop compiling, keeping effects at the edges, and state management in React.
 
-The design family, seven skills, is about how a change gets made: settling its shape before code, comparing several attempts on different models, attacking the result and keeping only the failures a run proves, building it test first, making the compiler do the checking, clearing comment noise before review, and checking the PR's own claims against the code. The two families point the same way. The design skills steer toward the functional patterns the code-shape skills teach: sketches made of data and pure functions with I/O in a thin shell, parsing into a `Result`, read-only data, and tests that need no mocks because the logic has none.
+The design family, nine skills, is about how a change gets made: settling its shape before code, comparing several attempts on different models, attacking the result and keeping only the failures a run proves, building it test first, making the compiler do the checking, clearing comment noise before review, checking the PR's own claims against the code, pruning tests that cannot fail, and keeping the context an agent loads true. The two families point the same way. The design skills steer toward the functional patterns the code-shape skills teach: sketches made of data and pure functions with I/O in a thin shell, parsing into a `Result`, read-only data, and tests that need no mocks because the logic has none.
 
 Each skill is a document, not a script. An agent loads one when the problem in front of it matches the skill's description, follows the guidance, and pulls in a reference file only if it needs the detail. Nothing here executes.
 
@@ -54,6 +54,8 @@ For an agent other than Claude Code, swap the `-a` value. The identifiers are no
 | [strong-typescript](strong-typescript/) | `as`, `any` and `!` keep the compiler quiet, or JSON and env vars are used without being parsed |
 | [no-comments](no-comments/) | A diff narrates itself, records its own history in comments, or hides a real error behind a suppression |
 | [claims-check](claims-check/) | A PR description, changelog or report is about to be read by someone, and nobody has checked its numbers or its "covered by tests" against the code |
+| [test-hygiene](test-hygiene/) | A suite has grown tests that cannot fail, repeat each other or never run, and someone asks which ones earn their place |
+| [agent-context](agent-context/) | An agent keeps acting on a context line or memory that stopped being true, or a fact needs a home and nobody knows whether it is a context file, a memory or the code |
 
 Every skill ends with a section on when not to use it. Those sections are the load-bearing part. A guideline that only argues for itself gets applied where it does not belong, so read the limits before adopting a pattern wholesale.
 
@@ -82,6 +84,10 @@ The design skills overlap in a different way. Most of them hand some of the work
 `tdd` and `interrogate` meet at the finding. An adversary's reproduction command is the natural first failing test, and `tdd` turns it into a regression test before the fix.
 
 `claims-check` is the same discipline applied to prose. `interrogate` attacks the code, and `claims-check` checks what the PR description and reports say about the code, including whether "covered by tests" means a test someone saw fail.
+
+`tdd` and `test-hygiene` look at tests from opposite ends. `tdd` writes one test and proves it can fail. `test-hygiene` takes a suite that already exists and finds the tests that cannot, then reports before anything is removed.
+
+`agent-context` applies the claims discipline to what an agent loads before it starts: a context line or a memory is a claim that keeps getting acted on long after the change that made it true.
 
 `arena` and `interrogate` use Claude models only, Fable, Opus and Sonnet, so their judges and adversaries cannot come from another vendor. Each compensates in its own way: the arena's judge is blinded to which model wrote what, and each adversary gets a different line of attack.
 
@@ -132,4 +138,4 @@ That last group is not hypothetical. A new skill missing from the routing table,
 
 The design skills `architect`, `arena`, `interrogate`, `tdd`, `strong-typescript` and `no-comments` are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack), copyright (c) 2026 Lauren Tan and released under the MIT license, whose full text is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The adaptations keep every multi-model step on Claude models and drop the parts that depend on one editor.
 
-Other ideas in the design skills are restated in this repository's own words, with nothing copied, and each skill's README says which came from where. They come from Matt Pocock's [skills](https://github.com/mattpocock/skills), which build on John Ousterhout's deep modules and "design it twice"; Addy Osmani's [agent-skills](https://github.com/addyosmani/agent-skills); and [rdf](https://github.com/rfxn/rdf) by R-fx Networks, which is also where the method behind `claims-check` comes from.
+Other ideas in the design skills are restated in this repository's own words, with nothing copied, and each skill's README says which came from where. They come from Matt Pocock's [skills](https://github.com/mattpocock/skills), which build on John Ousterhout's deep modules and "design it twice"; Addy Osmani's [agent-skills](https://github.com/addyosmani/agent-skills); and [rdf](https://github.com/rfxn/rdf) by R-fx Networks, which is also where the methods behind `claims-check`, `test-hygiene` and `agent-context` come from.

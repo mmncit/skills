@@ -37,6 +37,8 @@ Questions and proposals make no factual claims. Scratch notes nobody reads are n
 | The code itself, rather than the words about it | [interrogate](../interrogate/) |
 | A coverage claim with no test seen failing | [tdd](../tdd/) |
 | Comments in the code, which go stale the same way | [no-comments](../no-comments/) |
+| A test-pruning PR and its "no coverage lost" | [test-hygiene](../test-hygiene/) |
+| Context files and memories an agent acts on every session | [agent-context](../agent-context/) |
 
 ## Credit
 
