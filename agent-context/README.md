@@ -33,6 +33,7 @@ Documentation for people, such as a README or a user guide, has a different read
 |---|---|
 | The design family's front door | [architect](../architect/) |
 | The prose about one change, checked against the code | [claims-check](../claims-check/) |
+| The deeper business and platform model, reconstructed and checked across repositories | [system-context](../system-context/) |
 | Comments, which go stale the same way | [no-comments](../no-comments/) |
 | A rule a type could enforce instead | [strong-typescript](../strong-typescript/) |
 | A trap that deserves a regression test first | [tdd](../tdd/) |

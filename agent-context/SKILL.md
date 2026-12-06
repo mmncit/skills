@@ -74,6 +74,7 @@ The first column is index lines with no file; the second is files with no index 
 | Situation | Skill |
 |---|---|
 | The prose about one change, such as a PR description or a report, checked against the code | `claims-check` |
+| Business rules and platform relationships reconstructed from code across repositories | `system-context` |
 | Comments in the code, which go stale the same way context lines do | `no-comments` |
 | A rule in the context file that a type could enforce instead | `strong-typescript` |
 | A trap worth writing down that deserves a regression test first | `tdd` |
