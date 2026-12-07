@@ -1,4 +1,4 @@
-# claims-check
+# fact-check
 
 A skill for checking the prose that ships with a change, such as a PR description, commit message, changelog, decision log or test report, against the code before anyone else reads it.
 

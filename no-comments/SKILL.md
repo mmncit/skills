@@ -91,7 +91,7 @@ test("prefers the nickname, then the full name, then the email", () => {
 | A constraint that a type could enforce instead of a comment | `strong-typescript` |
 | A constraint that a test should enforce, written test first | `tdd` |
 | A suppression hiding a real failure, worth a hostile second look | `interrogate` |
-| The PR description, which goes stale the same way comments do | `claims-check` |
+| The PR description, which goes stale the same way comments do | `fact-check` |
 
 ## When NOT to use it
 

@@ -35,7 +35,7 @@ Start with [functional-architecture](functional-architecture/) for code shape or
 | [tdd](tdd/) | Prove a test fails before implementing |
 | [strong-typescript](strong-typescript/) | Replace assertions with checked types |
 | [no-comments](no-comments/) | Remove comments that repeat the code |
-| [claims-check](claims-check/) | Verify claims in PRs and reports |
+| [fact-check](fact-check/) | Verify claims in PRs and reports |
 | [prune-tests](prune-tests/) | Find tests that cannot fail or repeat others |
 | [agent-context](agent-context/) | Maintain agent instructions and memories |
 | [system-context](system-context/) | Capture and check business and platform rules |

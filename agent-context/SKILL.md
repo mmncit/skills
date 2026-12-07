@@ -1,6 +1,6 @@
 ---
 name: agent-context
-description: "Write and keep true the context a coding agent loads before it reads any code: AGENTS.md, CLAUDE.md and the files they point at, and the memories an agent saves between sessions. Use this skill when a repository has no agent context and needs one, when deciding whether a fact belongs in a context file, in a memory, in the code, or nowhere, when about to save a memory, when an agent keeps acting on something that stopped being true (a renamed function, a removed flag, an old version number), when a context file has grown long enough that rules at the bottom stop being followed, when the memory index has lines with no file behind them, or when someone says 'remember this', 'save that for next time', 'audit my context', 'clean up the memories', 'is this AGENTS.md still accurate', 'where should I document this'. Covers the four places a fact can live and the test that picks one, what a context line and a memory each need to stay checkable, and the audit for a context store: index integrity, dead references, contradictions, volatile values, duplication and length. Not for the prose about one change, such as a PR description, which is claims-check."
+description: "Write and keep true the context a coding agent loads before it reads any code: AGENTS.md, CLAUDE.md and the files they point at, and the memories an agent saves between sessions. Use this skill when a repository has no agent context and needs one, when deciding whether a fact belongs in a context file, in a memory, in the code, or nowhere, when about to save a memory, when an agent keeps acting on something that stopped being true (a renamed function, a removed flag, an old version number), when a context file has grown long enough that rules at the bottom stop being followed, when the memory index has lines with no file behind them, or when someone says 'remember this', 'save that for next time', 'audit my context', 'clean up the memories', 'is this AGENTS.md still accurate', 'where should I document this'. Covers the four places a fact can live and the test that picks one, what a context line and a memory each need to stay checkable, and the audit for a context store: index integrity, dead references, contradictions, volatile values, duplication and length. Not for the prose about one change, such as a PR description, which is fact-check."
 ---
 
 # Agent context
@@ -73,7 +73,7 @@ The first column is index lines with no file; the second is files with no index 
 
 | Situation | Skill |
 |---|---|
-| The prose about one change, such as a PR description or a report, checked against the code | `claims-check` |
+| The prose about one change, such as a PR description or a report, checked against the code | `fact-check` |
 | Business rules and platform relationships reconstructed from code across repositories | `system-context` |
 | Comments in the code, which go stale the same way context lines do | `no-comments` |
 | A rule in the context file that a type could enforce instead | `strong-typescript` |

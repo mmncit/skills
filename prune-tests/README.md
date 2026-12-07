@@ -41,7 +41,7 @@ A red suite needs its failures understood, not skipped. A suite not yet run on t
 | Code you cannot yet say how to break | [interrogate](../interrogate/) |
 | Tests a type could make unnecessary | [strong-typescript](../strong-typescript/) |
 | Tests that need stubs before they can run | [effects-as-values](../effects-as-values/) |
-| The prune PR's counts and "no coverage lost", checked against the diff | [claims-check](../claims-check/) |
+| The prune PR's counts and "no coverage lost", checked against the diff | [fact-check](../fact-check/) |
 
 ## Credit
 

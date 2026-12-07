@@ -22,12 +22,12 @@ The design skills overlap in a different way. Most of them hand some of the work
 
 `tdd` and `interrogate` meet at the finding. An adversary's reproduction command is the natural first failing test, and `tdd` turns it into a regression test before the fix.
 
-`claims-check` is the same discipline applied to prose. `interrogate` attacks the code, and `claims-check` checks what the PR description and reports say about the code, including whether "covered by tests" means a test someone saw fail.
+`fact-check` is the same discipline applied to prose. `interrogate` attacks the code, and `fact-check` checks what the PR description and reports say about the code, including whether "covered by tests" means a test someone saw fail.
 
 `tdd` and `prune-tests` look at tests from opposite ends. `tdd` writes one test and proves it can fail. `prune-tests` takes a suite that already exists and finds the tests that cannot, then reports before anything is removed.
 
 `agent-context` applies the claims discipline to what an agent loads before it starts: a context line or a memory is a claim that keeps getting acted on long after the change that made it true.
 
-`system-context` reconstructs the deeper model those instructions point at: business rules, domain language, platform boundaries and contracts across repositories. It separates observed code from approved requirements, pins evidence per repository, and checks proposed features and changed implementations against that baseline. `agent-context` keeps the entry point lean; `claims-check` checks the prose shipped with one change.
+`system-context` reconstructs the deeper model those instructions point at: business rules, domain language, platform boundaries and contracts across repositories. It separates observed code from approved requirements, pins evidence per repository, and checks proposed features and changed implementations against that baseline. `agent-context` keeps the entry point lean; `fact-check` checks the prose shipped with one change.
 
 `arena` and `interrogate` use Claude models only, Fable, Opus and Sonnet, so their judges and adversaries cannot come from another vendor. Each compensates in its own way: the arena's judge is blinded to which model wrote what, and each adversary gets a different line of attack.

@@ -41,7 +41,7 @@ Prototype code headed for the bin should not be pinned by tests yet. A behaviour
 | A test that cannot run without stubbing `fetch` or the clock | [effects-as-values](../effects-as-values/) |
 | Logic tangled with I/O, to pull out into a pure function | [functional-architecture](../functional-architecture/) |
 | Test cases a type could make impossible instead | [strong-typescript](../strong-typescript/) |
-| A coverage claim in the PR to check | [claims-check](../claims-check/) |
+| A coverage claim in the PR to check | [fact-check](../fact-check/) |
 | A whole suite to judge or prune | [prune-tests](../prune-tests/) |
 
 ## Credit

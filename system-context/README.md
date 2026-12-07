@@ -28,7 +28,7 @@ Most onboarding work stops at one area. Cross-repository work needs a revision f
 
 ## When it does not
 
-A small lookup needs an answer, not a new documentation system. Routine instruction and memory cleanup belongs to `agent-context`; prose about one change belongs to `claims-check`. A model extracted from source cannot decide undocumented business intent or establish which version is deployed. Meaningful regression checks still need executable behaviour and a trustworthy expected result.
+A small lookup needs an answer, not a new documentation system. Routine instruction and memory cleanup belongs to `agent-context`; prose about one change belongs to `fact-check`. A model extracted from source cannot decide undocumented business intent or establish which version is deployed. Meaningful regression checks still need executable behaviour and a trustworthy expected result.
 
 ## Siblings
 
@@ -36,7 +36,7 @@ A small lookup needs an answer, not a new documentation system. Routine instruct
 |---|---|
 | The design family's front door | [architect](../architect/) |
 | The instructions and memories an agent loads | [agent-context](../agent-context/) |
-| The prose shipped with a change | [claims-check](../claims-check/) |
+| The prose shipped with a change | [fact-check](../fact-check/) |
 | A rule that needs a test proved to fail | [tdd](../tdd/) |
 | A policy duplicated across deployment boundaries | [policy-as-data](../policy-as-data/) |
 | The finished implementation, attacked with concrete inputs | [interrogate](../interrogate/) |

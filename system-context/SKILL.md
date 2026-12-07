@@ -97,7 +97,7 @@ Before adopting or substantially changing this workflow, use the scenarios in [r
 |---|---|
 | The context exposes a design or ownership decision that needs settling | `architect` |
 | The agent's instructions or memories need pruning or repair | `agent-context` |
-| A PR description or report needs its factual claims checked | `claims-check` |
+| A PR description or report needs its factual claims checked | `fact-check` |
 | A protected behaviour needs a test proved to fail | `tdd` |
 | Two separately deployed units duplicate a business policy | `policy-as-data` |
 | The implementation itself needs an adversarial check | `interrogate` |

@@ -1,6 +1,6 @@
 ---
 name: architect
-description: "Settle the shape of a change before writing it: trace every system it touches, sketch two different designs as TypeScript types, signatures and module boundaries, and pick the one where each piece of state has one owner, each task has one way to do it, callers need to know least, and the logic is pure functions with I/O at the edge. Use this skill when a change crosses a function or module boundary, moves ownership of state, adds a public API, package, persisted format or cache key, or reshapes data other code reads; when the same workaround has shown up twice; when an agent is about to start a feature with no named data shape; or when someone says 'architect this', 'design this first', 'sketch the types before coding', 'what should the API look like', 'how should these modules talk', 'before you write any code'. Also the front door for the design skills: it says how much design a task deserves and routes contested designs to arena, finished changes to interrogate, the build to tdd, type questions to strong-typescript, comment cleanup to no-comments, and the PR's claims to claims-check."
+description: "Settle the shape of a change before writing it: trace every system it touches, sketch two different designs as TypeScript types, signatures and module boundaries, and pick the one where each piece of state has one owner, each task has one way to do it, callers need to know least, and the logic is pure functions with I/O at the edge. Use this skill when a change crosses a function or module boundary, moves ownership of state, adds a public API, package, persisted format or cache key, or reshapes data other code reads; when the same workaround has shown up twice; when an agent is about to start a feature with no named data shape; or when someone says 'architect this', 'design this first', 'sketch the types before coding', 'what should the API look like', 'how should these modules talk', 'before you write any code'. Also the front door for the design skills: it says how much design a task deserves and routes contested designs to arena, finished changes to interrogate, the build to tdd, type questions to strong-typescript, comment cleanup to no-comments, and the PR's claims to fact-check."
 ---
 
 # Architect
@@ -88,7 +88,7 @@ The second is a functional core: every pure step is testable with plain values, 
 | The build, test first, once the caller-facing behaviour is settled | `tdd` |
 | Types that make the sketch's invalid states uncompilable: brands, boundary parsing, read-only data | `strong-typescript` |
 | The comments the build left behind, cleared before review | `no-comments` |
-| The PR description, decision log and reports checked against the code before anyone reads them | `claims-check` |
+| The PR description, decision log and reports checked against the code before anyone reads them | `fact-check` |
 | An existing suite full of tests that cannot fail or repeat each other, judged and pruned | `prune-tests` |
 | The AGENTS.md, CLAUDE.md and memories an agent loads, written so they stay true | `agent-context` |
 | Business rules, platform boundaries and contracts reconstructed across repositories, then checked against change | `system-context` |

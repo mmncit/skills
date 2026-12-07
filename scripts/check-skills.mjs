@@ -22,7 +22,7 @@ const FAMILIES = {
     tdd: "architect",
     "no-comments": "architect",
     "strong-typescript": "architect",
-    "claims-check": "architect",
+    "fact-check": "architect",
     "prune-tests": "architect",
     "agent-context": "architect",
     "system-context": "architect",

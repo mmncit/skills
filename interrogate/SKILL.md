@@ -72,7 +72,7 @@ Afterwards, every verified finding gets one of three answers, so none is dropped
 | Findings that trace back to the shape rather than a line | `architect` |
 | Two designs on the table and no code yet | `arena` |
 | Findings about unparsed input, unchecked casts or a silent missing case | `strong-typescript` |
-| The PR description and the answers to each finding, checked against the code | `claims-check` |
+| The PR description and the answers to each finding, checked against the code | `fact-check` |
 
 ## When NOT to use it
 

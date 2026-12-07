@@ -32,7 +32,7 @@ No reference files. The skill is self-contained.
 | The build, test first, once the behaviour is settled | [tdd](../tdd/) |
 | Types that make the sketch's invalid states uncompilable | [strong-typescript](../strong-typescript/) |
 | The comments the build left behind, cleared before review | [no-comments](../no-comments/) |
-| The PR description and reports checked against the code | [claims-check](../claims-check/) |
+| The PR description and reports checked against the code | [fact-check](../fact-check/) |
 | An existing suite judged and pruned of tests that cannot fail | [prune-tests](../prune-tests/) |
 | The context files and memories an agent loads, kept true | [agent-context](../agent-context/) |
 | Business and platform context across repositories, with claim, conflict and regression checks | [system-context](../system-context/) |

@@ -39,7 +39,7 @@ Doc comments that a build or a published API reads, such as C# XML docs with war
 | A constraint a type could enforce | [strong-typescript](../strong-typescript/) |
 | A constraint a test should enforce | [tdd](../tdd/) |
 | A suppression that may be hiding a real failure | [interrogate](../interrogate/) |
-| The PR description, which goes stale the same way | [claims-check](../claims-check/) |
+| The PR description, which goes stale the same way | [fact-check](../fact-check/) |
 
 ## Credit
 

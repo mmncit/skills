@@ -1,9 +1,9 @@
 ---
-name: claims-check
+name: fact-check
 description: "Check every factual claim in the prose that ships with a change, such as a PR description, commit message, changelog, decision log or test report, against the code before anyone else reads it. A fresh-context subagent lists each checkable claim, works out the answer from the diff and the tree before rereading the wording, and returns a verdict with the smallest correction. Use this skill before opening or updating a PR, before sending a summary of work to someone else, at the end of a long session whose earlier conclusions may have gone stale, when a report says 'all tests pass' or 'fully covered', or when someone says 'check the claims', 'fact-check this PR', 'is this description accurate', 'double check your work', 'verify the summary'. Covers which sentences count as claims (counts, file and line references, 'added', 'fixed', 'removed', 'all', 'none', 'only', 'tests pass', 'covered by tests'), why summaries and agent reports are never evidence, why 'covered by tests' needs a test seen failing without the change, and the five verdicts. Not for reviewing the code itself, which is interrogate."
 ---
 
-# Claims check
+# Fact check
 
 The prose around a change gets read more than the change. A reviewer trusts the description and skims the diff, so a description that says "fixes every caller" when it fixes four of five does more damage than the missed caller. Nothing checks that prose by default, and it is usually written last, from memory, after the code has moved on.
 
