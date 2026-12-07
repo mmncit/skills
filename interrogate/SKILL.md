@@ -73,6 +73,7 @@ Afterwards, every verified finding gets one of three answers, so none is dropped
 | Two designs on the table and no code yet | `arena` |
 | Findings about unparsed input, unchecked casts or a silent missing case | `strong-typescript` |
 | The PR description and the answers to each finding, checked against the code | `fact-check` |
+| A change that needs showing to work the way a user would use it, rather than breaking | `proof-of-done` |
 
 ## When NOT to use it
 

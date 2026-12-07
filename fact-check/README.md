@@ -40,6 +40,7 @@ Questions and proposals make no factual claims. Scratch notes nobody reads are n
 | A test-pruning PR and its "no coverage lost" | [prune-tests](../prune-tests/) |
 | Context files and memories an agent acts on every session | [agent-context](../agent-context/) |
 | Business rules and platform contracts maintained and checked across repositories | [system-context](../system-context/) |
+| A "verified" claim with no run behind it | [proof-of-done](../proof-of-done/) |
 
 ## Credit
 

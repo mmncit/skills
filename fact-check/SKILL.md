@@ -69,6 +69,7 @@ The check found two casts left at `parser.ts:41` and `parser.ts:77`, so the firs
 | A PR that prunes tests, whose "no coverage lost" needs the same check | `prune-tests` |
 | Context files and memories, which are claims an agent acts on every session | `agent-context` |
 | A persistent business and platform baseline checked across repositories and feature changes | `system-context` |
+| A "verified" or "works" claim with no run behind it | `proof-of-done` |
 
 ## When NOT to use it
 

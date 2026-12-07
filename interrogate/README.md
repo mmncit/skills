@@ -38,6 +38,7 @@ A plan with no code behind it gives adversaries nothing to run, so prototype the
 | Two designs and no code yet | [arena](../arena/) |
 | Findings about unparsed input, casts or a silent missing case | [strong-typescript](../strong-typescript/) |
 | The PR text and finding answers, checked against the code | [fact-check](../fact-check/) |
+| A change to show working, rather than to break | [proof-of-done](../proof-of-done/) |
 
 ## Credit
 

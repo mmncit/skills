@@ -24,7 +24,7 @@ Versions apply to the whole collection. Choose a tag from [Releases](https://git
 npx skills add mmncit/skills@v1.0.0 -g -a codex -s '*' -y
 ```
 
-The same form can pin a full commit SHA. Without a ref, installation follows the repository's default branch. Use a release tag or full commit when teammates or CI need the same snapshot.
+`fact-check` was published as `claims-check` up to `v1.0.0`, so that tag installs it under the old name. The same form can pin a full commit SHA. Without a ref, installation follows the repository's default branch. Use a release tag or full commit when teammates or CI need the same snapshot.
 
 See the upstream [skills CLI reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) for supported source formats, agents and options.
 

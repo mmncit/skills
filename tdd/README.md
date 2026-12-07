@@ -43,6 +43,8 @@ Prototype code headed for the bin should not be pinned by tests yet. A behaviour
 | Test cases a type could make impossible instead | [strong-typescript](../strong-typescript/) |
 | A coverage claim in the PR to check | [fact-check](../fact-check/) |
 | A whole suite to judge or prune | [prune-tests](../prune-tests/) |
+| A change to show working in the running app | [proof-of-done](../proof-of-done/) |
+| A repeated correction to turn into a check | [corrections-to-checks](../corrections-to-checks/) |
 
 ## Credit
 

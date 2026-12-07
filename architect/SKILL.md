@@ -48,6 +48,8 @@ A persisted format, a cache key, a public API and anything another service calls
 - Put a version in persisted formats and cache keys, so old and new can coexist while you migrate.
 - A call that writes to another system has three outcomes: done, failed and unknown, because a timeout says nothing about whether the write landed. Model that as a three-arm union in the return type rather than folding unknown into failed, and make retries safe with an idempotency key derived from the intent, such as the order ID, never from the attempt.
 
+These four rules are about shapes. An action a running agent or automation takes that cannot be taken back, such as a send, a delete or a payment, is `one-way-doors`.
+
 ## What two sketches look like
 
 A CSV import that a settings page starts and shows progress for. Both sketches use the `Result` type from `effects-as-values`. In the first, the importer owns the job and its progress, and callers poll it.
@@ -92,6 +94,9 @@ The second is a functional core: every pure step is testable with plain values, 
 | An existing suite full of tests that cannot fail or repeat each other, judged and pruned | `prune-tests` |
 | The AGENTS.md, CLAUDE.md and memories an agent loads, written so they stay true | `agent-context` |
 | Business rules, platform boundaries and contracts reconstructed across repositories, then checked against change | `system-context` |
+| The finished work shown to work: the proof named up front, then the thing used the way a user would use it | `proof-of-done` |
+| What an agent or automation may do unreviewed: sends, deletes, payments and publishes gated or removed | `one-way-doors` |
+| A correction you keep giving an agent, turned into a check that fails on its own | `corrections-to-checks` |
 
 The code-shape skills take over once the sketch turns into code. A sketch that is really a class or a procedure goes to `functional-architecture`, failure and I/O that belong in return types to `effects-as-values`, results to combine to `algebraic-composition`, and variants written as optional fields to `discriminated-unions`.
 

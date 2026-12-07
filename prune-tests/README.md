@@ -42,6 +42,7 @@ A red suite needs its failures understood, not skipped. A suite not yet run on t
 | Tests a type could make unnecessary | [strong-typescript](../strong-typescript/) |
 | Tests that need stubs before they can run | [effects-as-values](../effects-as-values/) |
 | The prune PR's counts and "no coverage lost", checked against the diff | [fact-check](../fact-check/) |
+| A repeated correction to turn into a check seen failing | [corrections-to-checks](../corrections-to-checks/) |
 
 ## Credit
 

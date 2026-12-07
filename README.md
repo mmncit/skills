@@ -39,6 +39,9 @@ Start with [functional-architecture](functional-architecture/) for code shape or
 | [prune-tests](prune-tests/) | Find tests that cannot fail or repeat others |
 | [agent-context](agent-context/) | Maintain agent instructions and memories |
 | [system-context](system-context/) | Capture and check business and platform rules |
+| [proof-of-done](proof-of-done/) | Prove finished work by using it |
+| [one-way-doors](one-way-doors/) | Gate actions that cannot be undone |
+| [corrections-to-checks](corrections-to-checks/) | Turn repeated corrections into automatic checks |
 
 ## Documentation
 

@@ -48,6 +48,7 @@ Stop at the rung where the casts and the "impossible" throws are gone.
 | A family of objects built per `kind`, once the union is in place | `entity-factory` |
 | The types are the design: a change whose shape is not settled yet | `architect` |
 | A runtime rule a type cannot express, pinned by a test | `tdd` |
+| A brand as proof of approval, so an unapproved irreversible effect does not compile | `one-way-doors` |
 
 ## When NOT to use it
 

@@ -23,7 +23,7 @@ Of the changes that need any design, most stop at rung 2.
 
 No reference files. The skill is self-contained.
 
-## The front door of ten
+## The front door of thirteen
 
 | What the design needs | Skill |
 |---|---|
@@ -36,6 +36,9 @@ No reference files. The skill is self-contained.
 | An existing suite judged and pruned of tests that cannot fail | [prune-tests](../prune-tests/) |
 | The context files and memories an agent loads, kept true | [agent-context](../agent-context/) |
 | Business and platform context across repositories, with claim, conflict and regression checks | [system-context](../system-context/) |
+| The finished work shown to work, by using it the way a user would | [proof-of-done](../proof-of-done/) |
+| Sends, deletes, payments and publishes kept behind a person or out of the agent's reach | [one-way-doors](../one-way-doors/) |
+| A repeated correction turned into a check that fails on its own | [corrections-to-checks](../corrections-to-checks/) |
 
 The code-shape skills are a separate family with their own front door, [functional-architecture](../functional-architecture/). A sketch that is really a class goes there, failure and I/O that belong in return types go to [effects-as-values](../effects-as-values/), results to combine to [algebraic-composition](../algebraic-composition/), and variants written as optional fields to [discriminated-unions](../discriminated-unions/).
 

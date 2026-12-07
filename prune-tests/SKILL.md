@@ -80,6 +80,7 @@ Then stop and get agreement. A prune is a change of its own: its own branch and 
 | A whole family of tests that a type could make unnecessary | `strong-typescript` |
 | Tests that need stubs for `fetch` or the clock before they can run | `effects-as-values` |
 | The prune PR's description, its counts and its "no coverage lost", checked against the diff | `fact-check` |
+| A correction that should become a new check, seen failing before it is trusted | `corrections-to-checks` |
 
 ## When NOT to use it
 

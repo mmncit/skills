@@ -37,6 +37,8 @@ Documentation for people, such as a README or a user guide, has a different read
 | Comments, which go stale the same way | [no-comments](../no-comments/) |
 | A rule a type could enforce instead | [strong-typescript](../strong-typescript/) |
 | A trap that deserves a regression test first | [tdd](../tdd/) |
+| A rule that keeps being broken with the line in place | [corrections-to-checks](../corrections-to-checks/) |
+| A feature map and the recipe that verifies each feature | [proof-of-done](../proof-of-done/) |
 
 ## Credit
 

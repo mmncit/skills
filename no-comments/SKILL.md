@@ -27,12 +27,13 @@ Delete:
 - filler: "Note:", "Important:", "This function…", "Ensure that…", "robust", "comprehensive"
 - docstrings on private or self-explanatory functions
 
-Four cases need judgment rather than deletion:
+Five cases need judgment rather than deletion:
 
 - A TODO, FIXME or HACK with no ticket. List it for the user. Deleting it loses the one record that the problem exists.
 - A stale comment. Read it against the code it describes. If the code shows it is wrong, delete it, or rewrite it when the reason still matters and the code makes the true reason clear. If you cannot establish the real reason, leave it and list it. Never invent a rationale.
 - A reason about our own code. Ask whether a better name, a type, or an extracted pure function would say the same thing. If one would and it fits inside the scope, make that change and drop the comment. Otherwise keep it.
 - A public docstring. Shrink it to one line unless the contract is not obvious from the signature.
+- An excuse. A comment standing in for work that was not finished, with no outside cause and no ticket named: a check skipped, an error swallowed, a case left out "for now". An agent that could not finish tends to write one of these instead of saying so. Leave it in place and list it once as unfinished work, with the line it covers for, so the gap gets decided instead of hidden. A comment that names an outside cause is a workaround and stays, and one marked TODO is listed with the TODOs.
 
 ## Never touch
 
@@ -46,14 +47,14 @@ Suppressions are neither kept nor deleted on sight. They are judged in step 5.
 ## The pass
 
 1. Fix the scope: the files or diff the user names, otherwise everything the branch changes since its merge base with the default branch, including uncommitted edits and new untracked files. Lines outside the scope are not touched, because rewriting a teammate's file in a shared repo turns a cleanup into merge conflicts. Unless the user asked for this pass by name, confirm the scope before the reviewer starts.
-2. Hand the scope to a fresh-context reviewer subagent, not a fork of your own context, with the two sections above verbatim. Its job is narrower than yours: delete whole comments that the Delete list names, and do nothing else to the files. Everything that needs judgment it reports instead of editing: each keep with its reason, each ticketless TODO, each stale comment, each reason that a name, type or function could replace with the symbol named, each public docstring to shrink, and each suppression. The agent that wrote the code wrote the comments and finds all of them necessary, which is why the reviewer has to be someone else. Without subagents, do the pass yourself and say so.
+2. Hand the scope to a fresh-context reviewer subagent, not a fork of your own context, with the two sections above verbatim. Its job is narrower than yours: delete whole comments that the Delete list names, and do nothing else to the files. Everything that needs judgment it reports instead of editing: each keep with its reason, each ticketless TODO, each excuse, each stale comment, each reason that a name, type or function could replace with the symbol named, each public docstring to shrink, and each suppression. The agent that wrote the code wrote the comments and finds all of them necessary, which is why the reviewer has to be someone else. Without subagents, do the pass yourself and say so.
 3. Check the reviewer's diff. Revert any edit that is not a whole-comment deletion, anything outside the scope, and any deletion of a comment that carried a real reason. A keep that only says "important" or "do not remove" gets traced: read what it guards, and read the commit that added it. If no reason holds up, the comment goes. If the report itself is wrong in ways that matter, rerun the reviewer once with the problem named. A second bad report ends the pass, reported as unfinished.
-4. Handle what the reviewer reported. Make the code say what a reason was saying: rename the symbol, give the value a type, or extract the logic into a pure function whose name states it. A rename that would reach callers outside the scope is reported, not done, and anything that needs a new shape goes to `architect`, stopping at the sketch. Rewrite stale comments only where the code proves the true reason. Shrink the public docstrings. List the TODOs.
+4. Handle what the reviewer reported. Make the code say what a reason was saying: rename the symbol, give the value a type, or extract the logic into a pure function whose name states it. A rename that would reach callers outside the scope is reported, not done, and anything that needs a new shape goes to `architect`, stopping at the sketch. Rewrite stale comments only where the code proves the true reason. Shrink the public docstrings. List the TODOs and the excuses.
 5. Judge every suppression. For an `eslint-disable`, look up the rule it silences. Where the rule protects correctness, such as a floating promise or a missing hook dependency, the suppression is hiding a bug: fix the code and drop the suppression. Where the rule is style only, keep the suppression, or report the config change if the config is outside the scope. An `@ts-expect-error` or `@ts-ignore` names no rule, so remove it and run the type checker to see what it hid, unless it is a deliberate negative type test, such as a test file asserting that a brand rejects a raw string, which stays. Coverage and scanner ignores, such as `istanbul ignore`, `c8 ignore`, `Stryker disable`, `nosemgrep` and `gitleaks:allow`, are judged the same way: one over a branch no test can reach can stay with its reason, one over code nobody tested is a gap.
 6. Encode the constraints. A comment such as "order matters" or "talk to the payments team first" is a rule written where nothing checks it. Offer the cheapest enforcement in scope: a type that makes the wrong order unrepresentable, a test that fails if the line goes, a lint rule. Wait for a yes. If the answer is no, or nobody is there to answer, keep the comment and list the constraint as unenforced in the PR.
 7. Verify. The diff shows comment deletions plus the rewrites, reshapes, suppression fixes and encodings you accepted, and nothing else. The type check, lint and tests pass. Do not run a formatter over whole files, because it changes lines outside the scope. As a rough measure, comment lines should end up under about 15% of the code the change adds.
 
-Report the number of deletions, each keep with its reason, the reshapes, rewrites and suppression fixes, the encodings, the ticketless TODOs and unresolved stale comments, and the constraints left unenforced.
+Report the number of deletions, each keep with its reason, the reshapes, rewrites and suppression fixes, the encodings, the ticketless TODOs, the excuses and unresolved stale comments, and the constraints left unenforced.
 
 ## What goes
 
@@ -92,6 +93,7 @@ test("prefers the nickname, then the full name, then the email", () => {
 | A constraint that a test should enforce, written test first | `tdd` |
 | A suppression hiding a real failure, worth a hostile second look | `interrogate` |
 | The PR description, which goes stale the same way comments do | `fact-check` |
+| A rule that lives in a comment or a context line and keeps being broken | `corrections-to-checks` |
 
 ## When NOT to use it
 
