@@ -65,7 +65,7 @@ There are two families, each with a front door that carries a routing table in b
 
 **When adding a skill, add a row to its family's door** and update that door's "front door of N" heading, or the new skill is undiscoverable from the entry point. Families are declared once, in `FAMILIES` at the top of `scripts/check-skills.mjs`: `doorOf` maps a skill to its door, a skill with no entry is checked against `defaultDoor` (`functional-architecture`), and `null` marks a skill no door routes to. A new design skill needs one line there, moving a skill means changing its one value, and a new family starts with the first entry that names its door. Add a reciprocal link in the new skill's "Where to go next".
 
-The design skills credit [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, MIT licensed, in their README Credit sections and the root README. Keep that credit when editing them. Ideas from Matt Pocock's skills, Addy Osmani's agent-skills and rfxn's rdf are restated in this repository's own words and credited the same way. rdf is GPL v2, so never paste its text here; restate the method instead. Their multi-model steps use Claude models only (`fable`, `opus`, `sonnet`), by the repository owner's choice; do not add steps that shell out to other vendors' CLIs.
+The design skills credit [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, MIT licensed, in their README Credit sections and `docs/credits.md`, linked from the root README. Keep that credit when editing them. Ideas from Matt Pocock's skills, Addy Osmani's agent-skills and rfxn's rdf are restated in this repository's own words and credited the same way. rdf is GPL v2, so never paste its text here; restate the method instead. Their multi-model steps use Claude models only (`fable`, `opus`, `sonnet`), by the repository owner's choice; do not add steps that shell out to other vendors' CLIs.
 
 ## Validating locally
 
@@ -73,6 +73,7 @@ Run this before pushing. It has no dependencies and takes well under a second:
 
 ```bash
 node scripts/check-skills.mjs
+node --test scripts/release-info.test.mjs
 ```
 
 It checks frontmatter against the contract above, that every skill has a README and a
@@ -83,7 +84,8 @@ door's routing table lists every skill in its family and its "front door of N" h
 matches that table, and that the root README lists every skill. The last two are the
 checks that exist because that drift has already shipped twice.
 
-The CI job runs only the frontmatter half, with a real YAML parser. To reproduce just
+The pull-request workflow runs the repository checker and release tests. The skills.sh
+publishing job runs the frontmatter half with a real YAML parser. To reproduce just
 that part, without writing `node_modules` into this repo:
 
 ```bash
