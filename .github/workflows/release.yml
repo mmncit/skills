@@ -1,0 +1,74 @@
+name: Release skills
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag, such as v1.2.3"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skills-release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Resolve release tag
+        id: version
+        run: |
+          cp scripts/release-info.mjs "$RUNNER_TEMP/release-info.mjs"
+          node "$RUNNER_TEMP/release-info.mjs" "$RELEASE_TAG"
+      - name: Check out the release snapshot
+        env:
+          RELEASE_COMMIT: ${{ steps.version.outputs.commit }}
+        run: git checkout --detach "$RELEASE_COMMIT"
+      - name: Validate the tagged skills and release guards
+        run: |
+          node scripts/check-skills.mjs
+          node --test scripts/release-info.test.mjs
+      - name: Write installation instructions
+        run: |
+          node --input-type=module <<'NODE'
+          import { writeFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          const source = `${process.env.GITHUB_REPOSITORY}@${process.env.RELEASE_TAG}`;
+          writeFileSync(join(process.env.RUNNER_TEMP, 'release-notes.md'), [
+            'Install this version of the skills set:', '', '```bash',
+            `npx skills add ${source} -g -a claude-code -s '*' -y`, '```', '',
+            'Use `-a codex` for Codex, or `-s system-context` for one skill.',
+            'The source archives below contain the complete repository at this tag.', '',
+          ].join('\n'));
+          NODE
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_COMMIT: ${{ steps.version.outputs.commit }}
+        run: |
+          git fetch --force --no-tags origin "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
+          node "$RUNNER_TEMP/release-info.mjs" "$RELEASE_TAG" "$RELEASE_COMMIT"
+          gh release create "$RELEASE_TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --title "$RELEASE_TAG" \
+            --generate-notes \
+            --notes-file "$RUNNER_TEMP/release-notes.md"
