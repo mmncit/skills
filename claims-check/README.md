@@ -39,6 +39,7 @@ Questions and proposals make no factual claims. Scratch notes nobody reads are n
 | Comments in the code, which go stale the same way | [no-comments](../no-comments/) |
 | A test-pruning PR and its "no coverage lost" | [prune-tests](../prune-tests/) |
 | Context files and memories an agent acts on every session | [agent-context](../agent-context/) |
+| Business rules and platform contracts maintained and checked across repositories | [system-context](../system-context/) |
 
 ## Credit
 

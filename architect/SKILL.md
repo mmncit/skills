@@ -91,6 +91,7 @@ The second is a functional core: every pure step is testable with plain values, 
 | The PR description, decision log and reports checked against the code before anyone reads them | `claims-check` |
 | An existing suite full of tests that cannot fail or repeat each other, judged and pruned | `prune-tests` |
 | The AGENTS.md, CLAUDE.md and memories an agent loads, written so they stay true | `agent-context` |
+| Business rules, platform boundaries and contracts reconstructed across repositories, then checked against change | `system-context` |
 
 The code-shape skills take over once the sketch turns into code. A sketch that is really a class or a procedure goes to `functional-architecture`, failure and I/O that belong in return types to `effects-as-values`, results to combine to `algebraic-composition`, and variants written as optional fields to `discriminated-unions`.
 

@@ -25,6 +25,7 @@ const FAMILIES = {
     "claims-check": "architect",
     "prune-tests": "architect",
     "agent-context": "architect",
+    "system-context": "architect",
     "react-state": null,
   },
 };
