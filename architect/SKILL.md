@@ -1,6 +1,6 @@
 ---
 name: architect
-description: "Settle the shape of a change before writing it: trace every system it touches, sketch two different designs as TypeScript types, signatures and module boundaries, and pick the one where each piece of state has one owner, each task has one way to do it, callers need to know least, and the logic is pure functions with I/O at the edge. Use this skill when a change crosses a function or module boundary, moves ownership of state, adds a public API, package, persisted format or cache key, or reshapes data other code reads; when the same workaround has shown up twice; when an agent is about to start a feature with no named data shape; or when someone says 'architect this', 'design this first', 'sketch the types before coding', 'what should the API look like', 'how should these modules talk', 'before you write any code'. Also the front door for the design skills: it says how much design a task deserves and routes contested designs to arena, finished changes to interrogate, the build to tdd, type questions to strong-typescript, comment cleanup to no-comments, and the PR's claims to claims-check."
+description: "Settle the shape of a change before writing it: trace every system it touches, sketch two different designs as TypeScript types, signatures and module boundaries, and pick the one where each piece of state has one owner, each task has one way to do it, callers need to know least, and the logic is pure functions with I/O at the edge. Use this skill when a change crosses a function or module boundary, moves ownership of state, adds a public API, package, persisted format or cache key, or reshapes data other code reads; when the same workaround has shown up twice; when an agent is about to start a feature with no named data shape; or when someone says 'architect this', 'design this first', 'sketch the types before coding', 'what should the API look like', 'how should these modules talk', 'before you write any code'. Also the front door for the design skills: it says how much design a task deserves and routes contested designs to arena, finished changes to interrogate, the build to tdd, type questions to strong-typescript, comment cleanup to no-comments, and the PR's claims to fact-check."
 ---
 
 # Architect
@@ -48,6 +48,8 @@ A persisted format, a cache key, a public API and anything another service calls
 - Put a version in persisted formats and cache keys, so old and new can coexist while you migrate.
 - A call that writes to another system has three outcomes: done, failed and unknown, because a timeout says nothing about whether the write landed. Model that as a three-arm union in the return type rather than folding unknown into failed, and make retries safe with an idempotency key derived from the intent, such as the order ID, never from the attempt.
 
+These four rules are about shapes. An action a running agent or automation takes that cannot be taken back, such as a send, a delete or a payment, is `one-way-doors`.
+
 ## What two sketches look like
 
 A CSV import that a settings page starts and shows progress for. Both sketches use the `Result` type from `effects-as-values`. In the first, the importer owns the job and its progress, and callers poll it.
@@ -88,10 +90,13 @@ The second is a functional core: every pure step is testable with plain values, 
 | The build, test first, once the caller-facing behaviour is settled | `tdd` |
 | Types that make the sketch's invalid states uncompilable: brands, boundary parsing, read-only data | `strong-typescript` |
 | The comments the build left behind, cleared before review | `no-comments` |
-| The PR description, decision log and reports checked against the code before anyone reads them | `claims-check` |
+| The PR description, decision log and reports checked against the code before anyone reads them | `fact-check` |
 | An existing suite full of tests that cannot fail or repeat each other, judged and pruned | `prune-tests` |
 | The AGENTS.md, CLAUDE.md and memories an agent loads, written so they stay true | `agent-context` |
 | Business rules, platform boundaries and contracts reconstructed across repositories, then checked against change | `system-context` |
+| The finished work shown to work: the proof named up front, then the thing used the way a user would use it | `proof-of-done` |
+| What an agent or automation may do unreviewed: sends, deletes, payments and publishes gated or removed | `one-way-doors` |
+| A correction you keep giving an agent, turned into a check that fails on its own | `corrections-to-checks` |
 
 The code-shape skills take over once the sketch turns into code. A sketch that is really a class or a procedure goes to `functional-architecture`, failure and I/O that belong in return types to `effects-as-values`, results to combine to `algebraic-composition`, and variants written as optional fields to `discriminated-unions`.
 

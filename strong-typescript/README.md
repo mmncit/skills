@@ -41,6 +41,7 @@ Prototype code headed for the bin does not need illegal states made unrepresenta
 | A family of objects built per `kind` | [entity-factory](../entity-factory/) |
 | A change whose shape is not settled yet | [architect](../architect/) |
 | A runtime rule a type cannot express, pinned by a test | [tdd](../tdd/) |
+| A brand as proof of approval for an irreversible effect | [one-way-doors](../one-way-doors/) |
 
 ## Credit
 

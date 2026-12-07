@@ -22,12 +22,18 @@ The design skills overlap in a different way. Most of them hand some of the work
 
 `tdd` and `interrogate` meet at the finding. An adversary's reproduction command is the natural first failing test, and `tdd` turns it into a regression test before the fix.
 
-`claims-check` is the same discipline applied to prose. `interrogate` attacks the code, and `claims-check` checks what the PR description and reports say about the code, including whether "covered by tests" means a test someone saw fail.
+`fact-check` is the same discipline applied to prose. `interrogate` attacks the code, and `fact-check` checks what the PR description and reports say about the code, including whether "covered by tests" means a test someone saw fail.
 
 `tdd` and `prune-tests` look at tests from opposite ends. `tdd` writes one test and proves it can fail. `prune-tests` takes a suite that already exists and finds the tests that cannot, then reports before anything is removed.
 
 `agent-context` applies the claims discipline to what an agent loads before it starts: a context line or a memory is a claim that keeps getting acted on long after the change that made it true.
 
-`system-context` reconstructs the deeper model those instructions point at: business rules, domain language, platform boundaries and contracts across repositories. It separates observed code from approved requirements, pins evidence per repository, and checks proposed features and changed implementations against that baseline. `agent-context` keeps the entry point lean; `claims-check` checks the prose shipped with one change.
+`system-context` reconstructs the deeper model those instructions point at: business rules, domain language, platform boundaries and contracts across repositories. It separates observed code from approved requirements, pins evidence per repository, and checks proposed features and changed implementations against that baseline. `agent-context` keeps the entry point lean; `fact-check` checks the prose shipped with one change.
+
+`proof-of-done` sits between `tdd` and `interrogate`. `tdd` pins one behaviour with a test seen failing, and `interrogate` tries to break the finished change. `proof-of-done` asks a plainer question: what was promised, and where is the run that shows it, taken through the surface a user touches. `fact-check` then checks that the report describes that run and not a remembered one.
+
+`one-way-doors` is the run-time counterpart of the section on shapes that are expensive to reverse in `architect`. `architect` gives a persisted format or a public API extra care at design time. `one-way-doors` gives a send, a delete, a payment or a publish the same care when an agent or an automation is the one acting, and says which changes still need a person to review them.
+
+`corrections-to-checks` picks up where `agent-context` stops. `agent-context` decides where a fact belongs and says a rule the code can enforce belongs in the code. `corrections-to-checks` is how the rule gets there: state the correction as something true or false, pick the cheapest mechanism that can fail, see it fail, and delete the line it replaces. `no-comments` does the same for a rule that only a comment was guarding.
 
 `arena` and `interrogate` use Claude models only, Fable, Opus and Sonnet, so their judges and adversaries cannot come from another vendor. Each compensates in its own way: the arena's judge is blinded to which model wrote what, and each adversary gets a different line of attack.

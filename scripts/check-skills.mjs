@@ -22,10 +22,13 @@ const FAMILIES = {
     tdd: "architect",
     "no-comments": "architect",
     "strong-typescript": "architect",
-    "claims-check": "architect",
+    "fact-check": "architect",
     "prune-tests": "architect",
     "agent-context": "architect",
     "system-context": "architect",
+    "proof-of-done": "architect",
+    "one-way-doors": "architect",
+    "corrections-to-checks": "architect",
     "react-state": null,
   },
 };
@@ -135,7 +138,7 @@ for (const name of skills) {
 // in the README neither does any other table, because both doors name siblings in passing.
 const tableRows = (text) => text.split("\n").filter((l) => l.startsWith("|") && !/^\|\s*-/.test(l)).slice(1);
 const mentions = (line, name) => line.includes(`\`${name}\``) || line.includes(`../${name}/`);
-const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen"];
 const doorSection = (readme) => {
   const m = readme.match(/^## The front door of (\w+)\n([\s\S]*?)(?=^## |(?![\s\S]))/m);
   return m ? { count: NUMBER_WORDS.indexOf(m[1]), rows: tableRows(m[2]) } : null;

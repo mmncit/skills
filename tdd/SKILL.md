@@ -58,7 +58,7 @@ What callers can observe is behaviour: return values, thrown errors, state they 
 
 ## When a failing test is impractical
 
-Fall back to whatever executable check is closest: a script, a command, a browser run, an assertion on the logs. A test that will not keep its value is worse than none: one that mostly checks its own mocks, freezes today's implementation, depends on timing or on state other tests share, needs heavy infrastructure for a one-line fix, or would be thrown away once the fix is proven.
+Fall back to whatever executable check is closest: a script, a command, a browser run, an assertion on the logs. `proof-of-done` covers naming that check before the work starts and keeping what it showed. A test that will not keep its value is worse than none: one that mostly checks its own mocks, freezes today's implementation, depends on timing or on state other tests share, needs heavy infrastructure for a one-line fix, or would be thrown away once the fix is proven.
 
 Never change a test to match a wrong implementation, and never weaken an assertion unless the expected behaviour changed and you can say why. Before reporting, read the diff for a lowered bar: a `.skip` or `.only`, a deleted test file, an assertion removed from a test that stayed, a coverage or mutation threshold turned down. A flaky bug gets a deterministic test where possible. When the bug points at a wider class of failures, land the focused test first and widen afterwards.
 
@@ -74,8 +74,10 @@ Name the failing-before run and what it printed, the passing-after run, each del
 | A finding from an adversarial review to turn into a regression test | `interrogate` |
 | A test that needs a stub for `fetch` or the clock before it can run | `effects-as-values` |
 | A whole class of test cases that types could make impossible instead | `strong-typescript` |
-| A "covered by tests" line in the PR to check against what was actually seen failing | `claims-check` |
+| A "covered by tests" line in the PR to check against what was actually seen failing | `fact-check` |
 | A whole suite to judge or prune, rather than one test to write | `prune-tests` |
+| A change to show working in the running app, beyond the one behaviour a test pins | `proof-of-done` |
+| A correction you keep repeating, to turn into a test or another check that fails on its own | `corrections-to-checks` |
 
 ## When NOT to use it
 
@@ -83,4 +85,4 @@ Name the failing-before run and what it printed, the passing-after run, each del
 - A behaviour-preserving refactor that existing tests already cover. Run them; adding more duplicates their claim.
 - No cheap test path: the reproduction needs production-only state, a slow end-to-end stack, or broad fixture churn. Use the closest executable check and say so.
 - A bug the type system can rule out. A type that makes the bad value unconstructible is stronger than a test that checks one instance of it.
-- Test-first as ceremony on code whose behaviour is defined by how it looks or feels. Verify that in a running build.
+- Test-first as ceremony on code whose behaviour is defined by how it looks or feels. Verify that in a running build, which is `proof-of-done`.

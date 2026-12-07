@@ -1,6 +1,6 @@
 ---
 name: agent-context
-description: "Write and keep true the context a coding agent loads before it reads any code: AGENTS.md, CLAUDE.md and the files they point at, and the memories an agent saves between sessions. Use this skill when a repository has no agent context and needs one, when deciding whether a fact belongs in a context file, in a memory, in the code, or nowhere, when about to save a memory, when an agent keeps acting on something that stopped being true (a renamed function, a removed flag, an old version number), when a context file has grown long enough that rules at the bottom stop being followed, when the memory index has lines with no file behind them, or when someone says 'remember this', 'save that for next time', 'audit my context', 'clean up the memories', 'is this AGENTS.md still accurate', 'where should I document this'. Covers the four places a fact can live and the test that picks one, what a context line and a memory each need to stay checkable, and the audit for a context store: index integrity, dead references, contradictions, volatile values, duplication and length. Not for the prose about one change, such as a PR description, which is claims-check."
+description: "Write and keep true the context a coding agent loads before it reads any code: AGENTS.md, CLAUDE.md and the files they point at, and the memories an agent saves between sessions. Use this skill when a repository has no agent context and needs one, when deciding whether a fact belongs in a context file, in a memory, in the code, or nowhere, when about to save a memory, when an agent keeps acting on something that stopped being true (a renamed function, a removed flag, an old version number), when a context file has grown long enough that rules at the bottom stop being followed, when the memory index has lines with no file behind them, or when someone says 'remember this', 'save that for next time', 'audit my context', 'clean up the memories', 'is this AGENTS.md still accurate', 'where should I document this'. Covers the four places a fact can live and the test that picks one, what a context line and a memory each need to stay checkable, and the audit for a context store: index integrity, dead references, contradictions, volatile values, duplication and length. Not for the prose about one change, such as a PR description, which is fact-check."
 ---
 
 # Agent context
@@ -14,7 +14,7 @@ Two symptoms say the context needs this. An agent confidently names a file, flag
 Four places, tried in this order. The first one that fits wins.
 
 1. Nowhere. The code, the types, the tests or the git history already say it. Do not restate the directory layout, the package scripts, or a fix that the log records.
-2. The code. A rule a linter, a type or a test can enforce belongs there, where breaking it fails a build instead of relying on someone to read a paragraph.
+2. The code. A rule a linter, a type or a test can enforce belongs there, where breaking it fails a build instead of relying on someone to read a paragraph. `corrections-to-checks` is the procedure for moving a rule there.
 3. The context file (`AGENTS.md`, with `CLAUDE.md` as a symlink or a pointer to it). True of this repository, needed by anyone who works in it, stable for months: how to run and test it, the traps that have already caused a bug, conventions that differ from the defaults.
 4. A memory. True of the person or the setup rather than the code, and needed again in a later session: which account sees which repository, an incident and how to recognise it, a decision and why it was made, a pointer to a dashboard or a ticket.
 
@@ -73,11 +73,13 @@ The first column is index lines with no file; the second is files with no index 
 
 | Situation | Skill |
 |---|---|
-| The prose about one change, such as a PR description or a report, checked against the code | `claims-check` |
+| The prose about one change, such as a PR description or a report, checked against the code | `fact-check` |
 | Business rules and platform relationships reconstructed from code across repositories | `system-context` |
 | Comments in the code, which go stale the same way context lines do | `no-comments` |
 | A rule in the context file that a type could enforce instead | `strong-typescript` |
 | A trap worth writing down that deserves a regression test first | `tdd` |
+| A rule that keeps being broken with the line in place, turned into a check that fails | `corrections-to-checks` |
+| A map of the app's features in the words users say, with the recipe that verifies each | `proof-of-done` |
 
 ## When NOT to use it
 
