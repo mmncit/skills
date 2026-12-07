@@ -1,0 +1,33 @@
+# Choosing a skill
+
+Four of these skills deal with types that vary, and the boundaries between them are the thing people get wrong.
+
+`discriminated-unions` is about the *type*: a bag of correlated optional fields becomes a union of arms tagged by a discriminant.
+
+`entity-factory` is about *building* values of such a union. Many kinds, one shared output contract, a registry instead of a growing `switch`. These two are ordered: a registry is worth building once the type is a proper tagged union, so if the variants are still an object with optional fields, fix the type first. The other two have no such dependency. A sum or a config merge needs no union at all, and a wrapper with one shape, such as a value per locale, needs no discriminant.
+
+`domain-functors` is about *mapping over* one wrapper whose slots all hold the same kind of payload. The arms are not different things, they are the same thing held two or three ways, so one `map` serves every operation.
+
+`algebraic-composition` is about *combining* many values into one. Folding a list of events into a state, merging two config objects, collecting every validation error rather than stopping at the first.
+
+Two more pairs worth separating. `effects-as-values` owns failure and I/O as values (`Result`, `Task`), so anything about where to put a `try/catch` or how to test without mocks goes there, not to `functional-architecture`. And `policy-as-data` is the only one of the code-shape skills that is a boundary problem rather than a code-shape problem: a rule can be perfectly pure, perfectly composed, and still exist twice in two separately deployable units.
+
+The design skills overlap in a different way. Most of them hand some of the work to a fresh-context subagent, because the agent that made something is the worst placed to doubt it, and three of them are easy to confuse.
+
+`architect` settles the shape: two sketches, four tests, one pick, and on expensive designs a fresh agent challenging the pick before any code. It is where a change that needs any design at all starts, and it decides whether the others are needed.
+
+`arena` runs the same brief several times on different models before the decision is made, then merges. The candidates are builders, each trying to produce the best version.
+
+`interrogate` runs after the change exists, and its agents are adversaries, each trying to break it. Only failures a command reproduces survive, so it is not a review of style or structure.
+
+`tdd` and `interrogate` meet at the finding. An adversary's reproduction command is the natural first failing test, and `tdd` turns it into a regression test before the fix.
+
+`claims-check` is the same discipline applied to prose. `interrogate` attacks the code, and `claims-check` checks what the PR description and reports say about the code, including whether "covered by tests" means a test someone saw fail.
+
+`tdd` and `prune-tests` look at tests from opposite ends. `tdd` writes one test and proves it can fail. `prune-tests` takes a suite that already exists and finds the tests that cannot, then reports before anything is removed.
+
+`agent-context` applies the claims discipline to what an agent loads before it starts: a context line or a memory is a claim that keeps getting acted on long after the change that made it true.
+
+`system-context` reconstructs the deeper model those instructions point at: business rules, domain language, platform boundaries and contracts across repositories. It separates observed code from approved requirements, pins evidence per repository, and checks proposed features and changed implementations against that baseline. `agent-context` keeps the entry point lean; `claims-check` checks the prose shipped with one change.
+
+`arena` and `interrogate` use Claude models only, Fable, Opus and Sonnet, so their judges and adversaries cannot come from another vendor. Each compensates in its own way: the arena's judge is blinded to which model wrote what, and each adversary gets a different line of attack.
