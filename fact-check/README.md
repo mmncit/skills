@@ -33,6 +33,7 @@ Questions and proposals make no factual claims. Scratch notes nobody reads are n
 
 | What you are looking at | Skill |
 |---|---|
+| A QA assessment through real user workflows, with customer and data prerequisites | [user-qa](../user-qa/) |
 | The design family's front door, and where this check sits in it | [architect](../architect/) |
 | The code itself, rather than the words about it | [interrogate](../interrogate/) |
 | A coverage claim with no test seen failing | [tdd](../tdd/) |

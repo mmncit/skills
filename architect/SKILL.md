@@ -95,6 +95,7 @@ The second is a functional core: every pure step is testable with plain values, 
 | The AGENTS.md, CLAUDE.md and memories an agent loads, written so they stay true | `agent-context` |
 | Business rules, platform boundaries and contracts reconstructed across repositories, then checked against change | `system-context` |
 | The finished work shown to work: the proof named up front, then the thing used the way a user would use it | `proof-of-done` |
+| App workflows checked against requirements, with customer, permission and data preflight | `user-qa` |
 | What an agent or automation may do unreviewed: sends, deletes, payments and publishes gated or removed | `one-way-doors` |
 | A correction you keep giving an agent, turned into a check that fails on its own | `corrections-to-checks` |
 

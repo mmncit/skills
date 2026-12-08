@@ -35,6 +35,7 @@ Throwaway prototype code has no behaviour worth pinning yet. A change with no ru
 
 | What you are looking at | Skill |
 |---|---|
+| A QA assessment through real user workflows, with customer and data prerequisites | [user-qa](../user-qa/) |
 | The design family's front door, and what to do when "good" is not settled yet | [architect](../architect/) |
 | One behaviour to pin with a test seen failing | [tdd](../tdd/) |
 | A finished change to attack rather than confirm | [interrogate](../interrogate/) |
