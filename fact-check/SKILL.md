@@ -62,6 +62,7 @@ The check found two casts left at `parser.ts:41` and `parser.ts:77`, so the firs
 
 | Situation | Skill |
 |---|---|
+| A QA assessment through real user workflows, with customer and data prerequisites | `user-qa` |
 | The code itself, rather than the words about it, needs attacking | `interrogate` |
 | A "covered by tests" claim with no test seen failing | `tdd` |
 | The decision log and design notes a design pass produced | `architect` |

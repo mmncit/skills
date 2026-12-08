@@ -109,6 +109,7 @@ Say what was asked, the proof named at the start, the steps or the command, the 
 
 | Situation | Skill |
 |---|---|
+| A QA assessment through real user workflows, with customer and data prerequisites | `user-qa` |
 | One behaviour to pin with a test seen failing, such as a bug fix | `tdd` |
 | The proof holds and the change is risky enough to send adversaries at it | `interrogate` |
 | The report or PR description, checked against the code before anyone reads it | `fact-check` |

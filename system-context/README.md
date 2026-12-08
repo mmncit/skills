@@ -34,6 +34,7 @@ A small lookup needs an answer, not a new documentation system. Routine instruct
 
 | What you are looking at | Skill |
 |---|---|
+| A QA assessment through real user workflows, with customer and data prerequisites | [user-qa](../user-qa/) |
 | The design family's front door | [architect](../architect/) |
 | The instructions and memories an agent loads | [agent-context](../agent-context/) |
 | The prose shipped with a change | [fact-check](../fact-check/) |

@@ -32,6 +32,8 @@ The design skills overlap in a different way. Most of them hand some of the work
 
 `proof-of-done` sits between `tdd` and `interrogate`. `tdd` pins one behaviour with a test seen failing, and `interrogate` tries to break the finished change. `proof-of-done` asks a plainer question: what was promised, and where is the run that shows it, taken through the surface a user touches. `fact-check` then checks that the report describes that run and not a remembered one.
 
+`user-qa` organizes an assessment of an app or connected apps. It uses `system-context` for requirements, checks customer access and data foundations before dependent journeys, provisions missing test fixtures, and drives the running product without changing existing tests. `proof-of-done` names the proof for one task; `user-qa` maintains scenario-level coverage, independent verification and gaps. Its final report goes through `fact-check`.
+
 `one-way-doors` is the run-time counterpart of the section on shapes that are expensive to reverse in `architect`. `architect` gives a persisted format or a public API extra care at design time. `one-way-doors` gives a send, a delete, a payment or a publish the same care when an agent or an automation is the one acting, and says which changes still need a person to review them.
 
 `corrections-to-checks` picks up where `agent-context` stops. `agent-context` decides where a fact belongs and says a rule the code can enforce belongs in the code. `corrections-to-checks` is how the rule gets there: state the correction as something true or false, pick the cheapest mechanism that can fail, see it fail, and delete the line it replaces. `no-comments` does the same for a rule that only a comment was guarding.
