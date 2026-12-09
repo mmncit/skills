@@ -23,7 +23,7 @@ Of the changes that need any design, most stop at rung 2.
 
 No reference files. The skill is self-contained.
 
-## The front door of fourteen
+## The front door of fifteen
 
 | What the design needs | Skill |
 |---|---|
@@ -38,6 +38,7 @@ No reference files. The skill is self-contained.
 | Business and platform context across repositories, with claim, conflict and regression checks | [system-context](../system-context/) |
 | The finished work shown to work, by using it the way a user would | [proof-of-done](../proof-of-done/) |
 | App workflows checked against requirements, with customer, permission and data preflight | [user-qa](../user-qa/) |
+| Context-first dead-code, export and dependency cleanup with behavior verification | [code-cleanup](../code-cleanup/) |
 | Sends, deletes, payments and publishes kept behind a person or out of the agent's reach | [one-way-doors](../one-way-doors/) |
 | A repeated correction turned into a check that fails on its own | [corrections-to-checks](../corrections-to-checks/) |
 

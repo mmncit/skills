@@ -95,6 +95,7 @@ Before adopting or substantially changing this workflow, use the scenarios in [r
 
 | Situation | Skill |
 |---|---|
+| Remove proven unused code and simplify after a context audit, preserving behavior | `code-cleanup` |
 | A QA assessment through real user workflows, with customer and data prerequisites | `user-qa` |
 | The context exposes a design or ownership decision that needs settling | `architect` |
 | The agent's instructions or memories need pruning or repair | `agent-context` |

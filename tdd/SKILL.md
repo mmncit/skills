@@ -70,6 +70,7 @@ Name the failing-before run and what it printed, the passing-after run, each del
 
 | Situation | Skill |
 |---|---|
+| Remove proven unused code and simplify after a context audit, preserving behavior | `code-cleanup` |
 | The behaviour is not settled yet, so there is nothing to test against | `architect` |
 | A finding from an adversarial review to turn into a regression test | `interrogate` |
 | A test that needs a stub for `fetch` or the clock before it can run | `effects-as-values` |
