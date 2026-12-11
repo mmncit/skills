@@ -85,6 +85,7 @@ Before adopting or changing this workflow, use [references/evaluation.md](refere
 
 | Need | Skill |
 |---|---|
+| Remove proven unused code and simplify after a context audit, preserving behavior | `code-cleanup` |
 | Decide what behavior is intended before testing it | `architect` |
 | Reconstruct or refresh business and platform rules | `system-context` |
 | Check the factual claims in the QA report | `fact-check` |

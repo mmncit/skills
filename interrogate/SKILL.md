@@ -68,6 +68,7 @@ Afterwards, every verified finding gets one of three answers, so none is dropped
 
 | Situation | Skill |
 |---|---|
+| Remove proven unused code and simplify after a context audit, preserving behavior | `code-cleanup` |
 | A finding to fix: make its command a failing test, then fix | `tdd` |
 | Findings that trace back to the shape rather than a line | `architect` |
 | Two designs on the table and no code yet | `arena` |

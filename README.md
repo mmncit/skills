@@ -41,6 +41,7 @@ Start with [functional-architecture](functional-architecture/) for code shape or
 | [system-context](system-context/) | Capture and check business and platform rules |
 | [proof-of-done](proof-of-done/) | Prove finished work by using it |
 | [user-qa](user-qa/) | Check customer access, data and real user workflows |
+| [code-cleanup](code-cleanup/) | Prune unused code and simplify with behavior checks |
 | [one-way-doors](one-way-doors/) | Gate actions that cannot be undone |
 | [corrections-to-checks](corrections-to-checks/) | Turn repeated corrections into automatic checks |
 
