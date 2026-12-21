@@ -33,6 +33,7 @@ const FAMILIES = {
     "corrections-to-checks": "architect",
     "api-first": "architect",
     "capture-intent": "architect",
+    sdlc: "architect",
     "react-state": null,
   },
 };
@@ -142,7 +143,7 @@ for (const name of skills) {
 // in the README neither does any other table, because both doors name siblings in passing.
 const tableRows = (text) => text.split("\n").filter((l) => l.startsWith("|") && !/^\|\s*-/.test(l)).slice(1);
 const mentions = (line, name) => line.includes(`\`${name}\``) || line.includes(`../${name}/`);
-const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen"];
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen"];
 const doorSection = (readme) => {
   const m = readme.match(/^## The front door of (\w+)\n([\s\S]*?)(?=^## |(?![\s\S]))/m);
   return m ? { count: NUMBER_WORDS.indexOf(m[1]), rows: tableRows(m[2]) } : null;

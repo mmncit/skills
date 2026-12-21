@@ -46,6 +46,7 @@ Start with [functional-architecture](functional-architecture/) for code shape or
 | [corrections-to-checks](corrections-to-checks/) | Turn repeated corrections into automatic checks |
 | [api-first](api-first/) | Put an app's UI, assistant tools and scripts on one versioned API |
 | [capture-intent](capture-intent/) | Write down why a change should exist before the spec |
+| [sdlc](sdlc/) | Run the lifecycle with the right agent, context and gate per phase |
 
 ## Documentation
 

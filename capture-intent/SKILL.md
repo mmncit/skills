@@ -85,6 +85,7 @@ Before adopting or changing this procedure, use [references/evaluation.md](refer
 | Need | Skill |
 |---|---|
 | The design family's front door, once the intent is accepted | `architect` |
+| The whole lifecycle from intent to production, phase by phase | `sdlc` |
 | The intent checked against existing rules and contracts | `system-context` |
 | The outcome's measures turned into a proof that the work is done | `proof-of-done` |
 | Workflows checked against requirements sourced apart from the code | `user-qa` |

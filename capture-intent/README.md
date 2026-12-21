@@ -36,6 +36,7 @@ A bug with a clear reproduction already has its intent; write the failing test. 
 | Need | Skill |
 |---|---|
 | The design family's front door, once the intent is accepted | [architect](../architect/) |
+| The whole lifecycle from intent to production | [sdlc](../sdlc/) |
 | The intent checked against existing rules and contracts | [system-context](../system-context/) |
 | The outcome's measures turned into a proof of done | [proof-of-done](../proof-of-done/) |
 | Workflows checked against requirements sourced apart from the code | [user-qa](../user-qa/) |
