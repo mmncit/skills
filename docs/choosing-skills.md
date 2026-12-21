@@ -38,6 +38,8 @@ The design skills overlap in a different way. Most of them hand some of the work
 
 `api-first` works on a whole app rather than one change. It audits the service, its clients, its assistant tools and its gateway against a fixed checklist, then moves one item per pass with state kept in a file, so it can loop across many apps. It hands the map of contracts and consumers to `system-context`, rules that live in a client to `policy-as-data`, ids and publishing to `one-way-doors`, and its acceptance checks to `proof-of-done`. A single new endpoint is a design question for `architect` instead.
 
+`capture-intent` comes before the rest. It writes down why a change should exist, interviews the requester until it is concrete and leaves acceptance to the owner; `system-context` then checks that intent against existing rules.
+
 `one-way-doors` is the run-time counterpart of the section on shapes that are expensive to reverse in `architect`. `architect` gives a persisted format or a public API extra care at design time. `one-way-doors` gives a send, a delete, a payment or a publish the same care when an agent or an automation is the one acting, and says which changes still need a person to review them.
 
 `corrections-to-checks` picks up where `agent-context` stops. `agent-context` decides where a fact belongs and says a rule the code can enforce belongs in the code. `corrections-to-checks` is how the rule gets there: state the correction as something true or false, pick the cheapest mechanism that can fail, see it fail, and delete the line it replaces. `no-comments` does the same for a rule that only a comment was guarding.
