@@ -192,6 +192,13 @@ if (!existsSync(rootReadmePath)) {
   }
 }
 
+const marketplacePath = join(root, ".claude-plugin", "marketplace.json");
+if (existsSync(marketplacePath)) {
+  const listed = (JSON.parse(readFileSync(marketplacePath, "utf8")).plugins ?? []).flatMap((p) => p.skills ?? []).map((s) => s.replace(/^\.\//, ""));
+  for (const name of skills) if (!listed.includes(name)) fail(".claude-plugin/marketplace.json", `plugin does not list '${name}'`);
+  for (const name of listed) if (!skills.includes(name)) fail(".claude-plugin/marketplace.json", `lists '${name}', which is not a skill`);
+}
+
 if (problems.length) {
   console.error(`\n${problems.length} problem${problems.length === 1 ? "" : "s"}:\n`);
   for (const p of problems) console.error(`  ${p}`);

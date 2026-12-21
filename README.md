@@ -10,7 +10,14 @@ Install the collection globally for Claude Code:
 npx skills add mmncit/skills -g -a claude-code -s '*' -y
 ```
 
-Use `-a codex` for Codex or `-s system-context` for one skill. For pinned versions and project installs, see [Installation](docs/installation.md).
+Use `-a codex` for Codex or `-s system-context` for one skill. Claude Code can also install the collection as a plugin:
+
+```bash
+claude plugin marketplace add mmncit/skills
+claude plugin install mmncit-skills@mmncit-skills
+```
+
+For pinned versions, project installs and the plugin, see [Installation](docs/installation.md).
 
 ## Skills
 
