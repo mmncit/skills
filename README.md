@@ -44,6 +44,7 @@ Start with [functional-architecture](functional-architecture/) for code shape or
 | [code-cleanup](code-cleanup/) | Prune unused code and simplify with behavior checks |
 | [one-way-doors](one-way-doors/) | Gate actions that cannot be undone |
 | [corrections-to-checks](corrections-to-checks/) | Turn repeated corrections into automatic checks |
+| [api-first](api-first/) | Put an app's UI, assistant tools and scripts on one versioned API |
 
 ## Documentation
 
