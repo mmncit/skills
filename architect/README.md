@@ -23,7 +23,7 @@ Of the changes that need any design, most stop at rung 2.
 
 No reference files. The skill is self-contained.
 
-## The front door of sixteen
+## The front door of seventeen
 
 | What the design needs | Skill |
 |---|---|
@@ -42,6 +42,7 @@ No reference files. The skill is self-contained.
 | Sends, deletes, payments and publishes kept behind a person or out of the agent's reach | [one-way-doors](../one-way-doors/) |
 | A repeated correction turned into a check that fails on its own | [corrections-to-checks](../corrections-to-checks/) |
 | One versioned API for an app's UI, assistant tools and customer scripts, audited and advanced per app | [api-first](../api-first/) |
+| Why a change should exist, written down and accepted by its owner before any spec | [capture-intent](../capture-intent/) |
 
 The code-shape skills are a separate family with their own front door, [functional-architecture](../functional-architecture/). A sketch that is really a class goes there, failure and I/O that belong in return types go to [effects-as-values](../effects-as-values/), results to combine to [algebraic-composition](../algebraic-composition/), and variants written as optional fields to [discriminated-unions](../discriminated-unions/).
 

@@ -41,6 +41,7 @@ A small lookup needs an answer, not a new documentation system. Routine instruct
 | A rule that needs a test proved to fail | [tdd](../tdd/) |
 | A policy duplicated across deployment boundaries | [policy-as-data](../policy-as-data/) |
 | An app's UI, tools and scripts moved onto one versioned API | [api-first](../api-first/) |
+| A new request turned into an accepted intent before it is checked here | [capture-intent](../capture-intent/) |
 | The finished implementation, attacked with concrete inputs | [interrogate](../interrogate/) |
 
 ## Credit

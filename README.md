@@ -45,6 +45,7 @@ Start with [functional-architecture](functional-architecture/) for code shape or
 | [one-way-doors](one-way-doors/) | Gate actions that cannot be undone |
 | [corrections-to-checks](corrections-to-checks/) | Turn repeated corrections into automatic checks |
 | [api-first](api-first/) | Put an app's UI, assistant tools and scripts on one versioned API |
+| [capture-intent](capture-intent/) | Write down why a change should exist before the spec |
 
 ## Documentation
 
