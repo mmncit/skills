@@ -23,7 +23,7 @@ Of the changes that need any design, most stop at rung 2.
 
 No reference files. The skill is self-contained.
 
-## The front door of fifteen
+## The front door of sixteen
 
 | What the design needs | Skill |
 |---|---|
@@ -41,6 +41,7 @@ No reference files. The skill is self-contained.
 | Context-first dead-code, export and dependency cleanup with behavior verification | [code-cleanup](../code-cleanup/) |
 | Sends, deletes, payments and publishes kept behind a person or out of the agent's reach | [one-way-doors](../one-way-doors/) |
 | A repeated correction turned into a check that fails on its own | [corrections-to-checks](../corrections-to-checks/) |
+| One versioned API for an app's UI, assistant tools and customer scripts, audited and advanced per app | [api-first](../api-first/) |
 
 The code-shape skills are a separate family with their own front door, [functional-architecture](../functional-architecture/). A sketch that is really a class goes there, failure and I/O that belong in return types go to [effects-as-values](../effects-as-values/), results to combine to [algebraic-composition](../algebraic-composition/), and variants written as optional fields to [discriminated-unions](../discriminated-unions/).
 

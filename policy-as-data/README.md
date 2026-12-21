@@ -38,6 +38,7 @@ A presentational rule, such as field ordering or which columns show by default, 
 |---|---|
 | The rejected case is a thrown exception rather than a value | [effects-as-values](../effects-as-values/) |
 | The rule itself is tangled with I/O and hard to evaluate purely | [functional-architecture](../functional-architecture/) |
+| A whole app whose clients each hold their own copy of its rules | [api-first](../api-first/) |
 
 ## Credit
 
