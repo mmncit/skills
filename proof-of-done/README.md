@@ -43,6 +43,7 @@ Throwaway prototype code has no behaviour worth pinning yet. A change with no ru
 | Where the recipe pointer and the feature map sit among an agent's context | [agent-context](../agent-context/) |
 | A proof run that would send, delete, pay or publish for real | [one-way-doors](../one-way-doors/) |
 | A recipe that keeps catching the same failure | [corrections-to-checks](../corrections-to-checks/) |
+| Where proof sits in the lifecycle, and which agent runs it | [sdlc](../sdlc/) |
 
 ## Credit
 

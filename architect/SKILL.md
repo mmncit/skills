@@ -101,6 +101,7 @@ The second is a functional core: every pure step is testable with plain values, 
 | A correction you keep giving an agent, turned into a check that fails on its own | `corrections-to-checks` |
 | One versioned API for an app's UI, assistant tools and customer scripts, audited against a checklist and advanced one item per pass, across many apps | `api-first` |
 | Why a change should exist, interviewed out of the requester and accepted by its owner before any spec | `capture-intent` |
+| The whole lifecycle from intent to production: where guidance lives, which agent role runs each phase, when, and behind which gate | `sdlc` |
 
 The code-shape skills take over once the sketch turns into code. A sketch that is really a class or a procedure goes to `functional-architecture`, failure and I/O that belong in return types to `effects-as-values`, results to combine to `algebraic-composition`, and variants written as optional fields to `discriminated-unions`.
 

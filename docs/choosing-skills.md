@@ -38,7 +38,7 @@ The design skills overlap in a different way. Most of them hand some of the work
 
 `api-first` works on a whole app rather than one change. It audits the service, its clients, its assistant tools and its gateway against a fixed checklist, then moves one item per pass with state kept in a file, so it can loop across many apps. It hands the map of contracts and consumers to `system-context`, rules that live in a client to `policy-as-data`, ids and publishing to `one-way-doors`, and its acceptance checks to `proof-of-done`. A single new endpoint is a design question for `architect` instead.
 
-`capture-intent` comes before the rest. It writes down why a change should exist, interviews the requester until it is concrete and leaves acceptance to the owner; `system-context` then checks that intent against existing rules.
+`capture-intent` and `sdlc` sit before and around the rest. `capture-intent` writes down why a change should exist, interviews the requester until it is concrete and leaves acceptance to the owner; `system-context` then checks that intent against existing rules. `sdlc` is the map of the whole lifecycle: which of these skills runs in each phase, which agent role does the work, what starts it and what gate stops it, and whether a rule belongs in a context file, a skill, an agent or a hook.
 
 `one-way-doors` is the run-time counterpart of the section on shapes that are expensive to reverse in `architect`. `architect` gives a persisted format or a public API extra care at design time. `one-way-doors` gives a send, a delete, a payment or a publish the same care when an agent or an automation is the one acting, and says which changes still need a person to review them.
 
