@@ -16,6 +16,17 @@ npx skills add mmncit/skills -g -a codex -s system-context -y
 
 Global installations are available across projects for the selected agent. Omit `-g` for a project installation. The CLI manages skill files and agent links; its output identifies the installed locations. If the agent has not picked up an installation, start a fresh session.
 
+## Install as a Claude Code plugin
+
+The repository is also a Claude Code plugin marketplace with one plugin, `mmncit-skills`, that holds every skill:
+
+```bash
+claude plugin marketplace add mmncit/skills
+claude plugin install mmncit-skills@mmncit-skills
+```
+
+Plugin skills are namespaced, so they load as `mmncit-skills:architect`, `mmncit-skills:tdd` and so on. Run `claude plugin marketplace update mmncit-skills` to pick up new skills. If the same skills were installed earlier with the skills CLI, remove those copies, or each skill loads twice.
+
 ## Pin a version
 
 Versions apply to the whole collection. Choose a tag from [Releases](https://github.com/mmncit/skills/releases) and include it in the source. For example:

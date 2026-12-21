@@ -1,0 +1,43 @@
+{
+  "name": "mmncit-skills",
+  "owner": {
+    "name": "mmncit"
+  },
+  "description": "Agent skills for design, verification and TypeScript code shape, as one Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "mmncit-skills",
+      "source": "./",
+      "description": "Skills for designing, writing and refactoring TypeScript, reviewing changes, and keeping business and platform context accurate.",
+      "strict": false,
+      "skills": [
+        "./agent-context",
+        "./algebraic-composition",
+        "./api-first",
+        "./architect",
+        "./arena",
+        "./capture-intent",
+        "./code-cleanup",
+        "./corrections-to-checks",
+        "./discriminated-unions",
+        "./domain-functors",
+        "./effects-as-values",
+        "./entity-factory",
+        "./fact-check",
+        "./functional-architecture",
+        "./interrogate",
+        "./no-comments",
+        "./one-way-doors",
+        "./policy-as-data",
+        "./proof-of-done",
+        "./prune-tests",
+        "./react-state",
+        "./sdlc",
+        "./strong-typescript",
+        "./system-context",
+        "./tdd",
+        "./user-qa"
+      ]
+    }
+  ]
+}
