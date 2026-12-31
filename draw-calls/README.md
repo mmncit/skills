@@ -1,6 +1,6 @@
 # draw-calls
 
-A skill for three.js, WebGL and WebGPU scenes that ask the GPU to do too many small things. It finds where the draw calls come from, removes them in order of cost, and checks that the picture stayed the same.
+A skill for three.js, WebGL and WebGPU scenes that ask the GPU to do too many small things. It finds where the draw calls come from, removes them step by step, and checks that the picture stayed the same.
 
 A mesh costs one call for each material it carries, in each pass that draws it. That is how a crate of 12 triangles becomes 18 calls, and how a small scene gets slow.
 
@@ -31,9 +31,9 @@ A 3D scene that is slow with few triangles · a frame rate that falls as objects
 
 ## When it does not
 
-If the frame gets much faster in a small window, the GPU is busy with pixels and fewer calls will change nothing. A scene under about 100 calls on a desktop has little to win, and merged code is harder to edit. Parts that are edited one at a time, overlap while transparent, or belong to a map library that manages its own tiles should stay as they are.
+If the frame gets much faster in a small window, the GPU is busy with pixels and fewer calls will change nothing. A scene with a few hundred simple calls on a desktop has little to win, and merged code is harder to edit. Parts that are edited one at a time, overlap while transparent, or belong to a map library that manages its own tiles should stay as they are.
 
-A lower count isn't always a faster frame, and the skill says so with a measured case: one city scene went from about 150 calls to 3 and took the same time to draw.
+A lower count isn't always a faster frame, and the skill says so with a measured case: one city scene went from about 150 calls to 3 and took the same time to draw. Multiply the calls by what one of them costs before you start.
 
 ## Siblings
 
@@ -45,4 +45,4 @@ A lower count isn't always a faster frame, and the skill says so with a measured
 
 ## Credit
 
-Based on Dan Greenheck's [Draw calls: the silent killer](https://threejsroadmap.com/blog/draw-calls-the-silent-killer), restated in this repository's own words. The article supplies the core techniques and the 100 and 500 call rules of thumb. The breakdown by pass, the WebGPU counter, the culling rung, the picture check, the measurements and the table of disappearing objects were added here.
+Based on Dan Greenheck's [Draw calls: the silent killer](https://threejsroadmap.com/blog/draw-calls-the-silent-killer), restated in this repository's own words. The article supplies the core techniques, the total to read from `renderer.info`, and the idea of aiming for about 100 calls. The breakdown by pass, the WebGPU counter, the culling rung, the picture check, the measurements and the table of disappearing objects were added here.

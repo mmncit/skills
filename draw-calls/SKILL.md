@@ -5,26 +5,28 @@ description: "Find and cut the draw calls in a three.js, WebGL or WebGPU scene w
 
 # Draw calls
 
-A draw call is one order from the CPU to the GPU. A mesh costs one order for each material it carries, in each pass that draws it, however few triangles it has. A wooden crate with six materials, a shadow and a reflection is 12 triangles and 18 orders.
+Every time a program tells the GPU "draw this now", that is a draw call. A mesh normally costs one for each material it carries, in each pass that draws it, however few triangles it has. A wooden crate with six materials, a shadow and a reflection is 12 triangles and 18 calls.
 
 So count first, by pass and by object. Remove the calls for things nobody sees, then fold the rest together, and compare the picture as well as the number after every step.
 
-Based on Dan Greenheck's [Draw calls: the silent killer](https://threejsroadmap.com/blog/draw-calls-the-silent-killer). The counting, the culling rungs and the traps were added after using it on two finished scenes.
+Based on Dan Greenheck's [Draw calls: the silent killer](https://threejsroadmap.com/blog/draw-calls-the-silent-killer). The breakdown by pass, the culling rung and the traps were added after using it on three finished scenes.
 
 ## Two symptoms, and one that says stop
 
 - The frame time grows with the number of objects and hardly changes when the window gets smaller. The CPU is the slow side.
 - The scene has far more calls than things you could name in it. Ten signs should not be fifty calls.
-- Stop if the frame gets much faster in a small window. The GPU is busy with pixels, and this skill won't help.
+- Stop if the frame gets much faster in a small window (the cost is pixels) or with fewer triangles (the cost is geometry). Fewer calls won't help either one.
+
+Don't guess which it is. Time `render()` alone, then the whole frame including a wait for the GPU, as `references/counting.md` shows. When `render()` is a sliver of the frame, the calls are not what you're waiting for.
 
 ## Count before changing anything
 
-The counter that most guides point at is wrong in two ways.
+three.js keeps a counter, and it has two surprises.
 
 | Renderer | Read | Watch out for |
 |---|---|---|
-| `WebGLRenderer` | `info.render.calls` | It resets itself after the shadow pass, so shadow draws are missing. Ten boxes with shadows report 10 and issue 20. |
-| `WebGPURenderer` | `info.render.drawCalls` | `info.render.calls` also exists there. It counts `render()` calls since the page opened. |
+| `WebGLRenderer` | `info.render.calls` | Up to r184 it resets itself after the shadow pass, so shadow draws are missing. Ten boxes with shadows report 10 and issue 20. From r185 on it says 20. |
+| `WebGPURenderer` | `info.render.drawCalls` | `info.render.calls` also exists there. It counts `render()` calls since the page opened. The draw count resets once per turn of the renderer's own animation loop, so it's wrong for a `render()` outside it. |
 
 ```ts
 renderer.info.autoReset = false;
@@ -36,7 +38,9 @@ function frame() {
 }
 ```
 
-The total says there is a problem. Only a breakdown says whose. `references/counting.md` has a counter that groups calls by pass and by object, works on a page you can't edit, and shows how to compare frame times and pictures fairly.
+Reset it by hand like this and both are right. Then multiply before you go on. A plain crate cost about 1.3 microseconds a call with `WebGLRenderer` and 3.3 with `WebGPURenderer`, on one laptop. There, 150 calls come to a fifth of a millisecond, and 5,000 use up most of a frame at 60 a second. Expect a skinned character to cost more than a crate and a phone more than a laptop, and measure your own price: draw the same thing N times separately and once as an instance, and divide.
+
+The total says there may be a problem. Only a breakdown says whose. `references/counting.md` has a counter that groups calls by pass and by object, works on a page you can't edit, and shows how to compare frame times and pictures fairly.
 
 Write three things down before the first edit: calls, milliseconds per frame, and a screenshot with the clock frozen.
 
@@ -57,7 +61,7 @@ Code for every rung, with the ways each one breaks, is in `references/techniques
 
 ### 1. Skip what nobody sees
 
-three.js already skips a mesh outside the camera's view, in every pass, unless someone set `frustumCulled = false`. That line is common on animated characters, because a skinned mesh is culled by a sphere measured in one pose, and a raised arm outside it makes the whole character blink. Turning culling off cures the blink and draws every animal behind the camera, in the main view, the mirror and the shadow map. Give the mesh a sphere that holds all of its poses instead.
+three.js already skips a mesh that a pass can't see, whether that pass is the main view, a mirror or a light's shadow map, unless someone set `frustumCulled = false`. That line is common on animated characters, because a skinned mesh is culled by a sphere measured in one pose, and a raised arm outside it makes the whole character blink. Turning culling off cures the blink and draws every animal behind the camera, in the main view, the mirror and the shadow map. Give the mesh a sphere that holds all of its poses instead.
 
 Then look at the passes. Does that small prop need to cast a shadow? Does the mirror need the pebbles? Each answer of no removes a call per object. If the answer would be visible, it belongs on rung 6.
 
@@ -77,7 +81,9 @@ An array of materials is one call per group, so a box with six materials is six 
 
 `BatchedMesh` holds many shapes with one material, and each instance keeps its own matrix, visibility and ray hits. It is the answer for a machine that comes apart, or debris.
 
-Know what it saves. On WebGL it is one multi-draw call, which the browser's graphics layer unrolls into ordinary draws: JavaScript gets cheaper and the GPU does the same work. Firefox has no multi-draw, so three.js loops there. `WebGPURenderer` loops as well, although it joins neighbours of the same shape.
+It has a cost too. By default it sorts and culls its parts again in every pass and uploads the result. With a few dozen parts that are always in view, set `sortObjects` and `perObjectFrustumCulled` to false. Even then, a toy car in 49 parts went from 150 calls to 10 and its frame time stayed where it was.
+
+Know what it saves. On WebGL it is one multi-draw call, which the browser's graphics layer unrolls into ordinary draws: JavaScript gets cheaper and the GPU does the same work. Firefox has no multi-draw, so three.js loops there. `WebGPURenderer` loops as well. Newer releases (seen in r187) join neighbours of the same shape.
 
 ### 6. Change the picture
 
@@ -87,16 +93,17 @@ Level of detail is not on this ladder. It swaps a mesh for a lighter one, so it 
 
 ## What it bought, measured
 
-Three.js r183 in Chrome on one laptop, 900 by 600. Read the pattern, not the milliseconds.
+Three.js r186 with `WebGLRenderer`, in Chrome on one laptop, 900 by 600. Each number is the middle of six runs in fresh browsers. Read the pattern, not the milliseconds.
 
 | Scene | Calls | CPU ms | Whole frame ms |
 |---|---|---|---|
-| 1,000 crates, a separate material each | 995 | 1.3 | 2.4 |
-| 1,000 crates, one shared material | 995 | 0.8 | 1.8 |
-| 1,000 crates, an array of six materials each | 5,970 | 2.5 | 4.3 |
+| 1,000 crates, a separate material each | 995 | 1.4 | 2.5 |
+| 1,000 crates, one shared material | 995 | 0.6 | 1.6 |
+| The same with shadows | 1,995 | 1.1 | 2.3 |
+| 1,000 crates, an array of six materials each | 5,970 | 1.9 | 3.9 |
 | 1,000 crates, merged or instanced | 1 | under 0.1 | 0.6 |
-| 1,000 moving objects of three shapes | 995 | 1.0 | 2.8 |
-| The same in a `BatchedMesh` | 1 | 0.2 | 1.4 |
+| 1,000 moving objects of three shapes | 995 | 0.8 | 2.5 |
+| The same in a `BatchedMesh` | 1 | 0.2 | 1.3 |
 
 Sharing a material is worth doing and removes no calls. It only makes merging and batching possible.
 
@@ -104,7 +111,7 @@ Sharing a material is worth doing and removes no calls. It only makes merging an
 
 1. Count again, by pass.
 2. Compare the picture with the frozen screenshot, pixel by pixel. Unit tests don't notice a missing object. On one of the scenes behind this skill, a merge made the main prop vanish from the player's hand while all 556 tests passed.
-3. Time old and new in alternating blocks. A lower count is not a faster frame. A city scene here went from about 150 calls to 3 with an identical picture and the same frame time, because its cost was two million vertices.
+3. Time old and new, one page at a time. A lower count is not a faster frame. A city scene here went from about 150 calls to 3 with an identical picture and the same frame time, because 150 simple calls had cost almost nothing.
 
 Report the calls and the milliseconds together, also when the milliseconds didn't move.
 
@@ -119,7 +126,7 @@ Report the calls and the milliseconds together, also when the milliseconds didn'
 ## When NOT to use it
 
 - The GPU is the slow side. If a smaller window makes the frame much faster, look at pixel ratio, overdraw, post-processing and shader cost.
-- The scene is already cheap. Under about 100 calls on a desktop there is little to win, and merged code is harder to edit than separate meshes.
+- The scene is already cheap. Under a few hundred simple calls on a desktop there is little to win, and merged code is harder to edit than separate meshes.
 - The objects are edited, hidden or picked one at a time in an editor. Merging throws away the parts, and rebuilding the merge on each edit can cost more than it saved. Batch them or leave them.
 - The parts are transparent and overlap. Merged triangles draw in a fixed order, so they stop sorting against each other.
 - The calls come from a library that manages its own tiles, such as a map. Change its settings, not its meshes.

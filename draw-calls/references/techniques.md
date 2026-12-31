@@ -1,6 +1,6 @@
 # Techniques
 
-Every sample here was type-checked and run with three.js r183. The numbers in the text are from those runs.
+Every sample here was type-checked and run with three.js r183 and r186. The numbers in the text are from those runs.
 
 ## 1. Skip what nobody sees
 
@@ -19,7 +19,7 @@ export function cullAsOne(model: THREE.Object3D, clips: THREE.AnimationClip[], s
     for (const clip of clips) {
         const action = mixer.clipAction(clip).play();
         for (let i = 0; i < steps; i++) {
-            mixer.setTime((clip.duration * i) / steps);
+            mixer.setTime((clip.duration * i * 0.999) / (steps - 1));
             model.updateMatrixWorld(true);
             for (const mesh of skinned) {
                 mesh.computeBoundingBox();
@@ -70,22 +70,24 @@ export function signAfter(wood: THREE.Material, lettering: THREE.Material) {
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-export function mergeByMaterial(meshes: THREE.Mesh[], frame: THREE.Object3D) {
+export function mergeByMaterial(meshes: THREE.Mesh<THREE.BufferGeometry, THREE.Material>[], frame: THREE.Object3D) {
     frame.updateWorldMatrix(true, true);
     const toFrame = frame.matrixWorld.clone().invert();
-    const merged = [...Map.groupBy(meshes, (mesh) => mesh.material as THREE.Material)].map(([material, parts]) => {
+    const alike = Map.groupBy(meshes, ({ material, castShadow, receiveShadow }) => `${material.uuid} ${castShadow} ${receiveShadow}`);
+    const merged = [...alike.values()].map((parts) => {
+        const [{ material, castShadow, receiveShadow }] = parts;
+        if (Array.isArray(material)) throw new Error('Split a mesh that has several materials before merging it');
         const shared = Object.keys(parts[0].geometry.attributes).filter((name) => parts.every((part) => part.geometry.hasAttribute(name)));
         const baked = parts.map((part) => {
-            const geometry = part.geometry.clone().applyMatrix4(toFrame.clone().multiply(part.matrixWorld));
+            const place = toFrame.clone().multiply(part.matrixWorld);
+            if (place.determinant() < 0) throw new Error(`${part.name} is mirrored, and would be merged inside out`);
+            const geometry = part.geometry.clone().applyMatrix4(place);
             for (const name of Object.keys(geometry.attributes)) if (!shared.includes(name)) geometry.deleteAttribute(name);
             return geometry;
         });
         const geometry = mergeGeometries(baked);
         if (!geometry) throw new Error(`Could not merge the ${parts.length} parts made of ${material.name}`);
-        const mesh = new THREE.Mesh(geometry, material);
-        mesh.castShadow = parts.some((part) => part.castShadow);
-        mesh.receiveShadow = parts.some((part) => part.receiveShadow);
-        return mesh;
+        return Object.assign(new THREE.Mesh(geometry, material), { castShadow, receiveShadow });
     });
     for (const mesh of meshes) mesh.removeFromParent();
     frame.add(...merged);
@@ -95,7 +97,9 @@ export function mergeByMaterial(meshes: THREE.Mesh[], frame: THREE.Object3D) {
 
 Eight planks of two materials went from 16 calls to 4, shadows included.
 
-Two details in there cost real time to learn. The function removes the old parts itself, after it has read their positions. Written as `group.clear().add(...merge(parts))`, JavaScript clears the group first, the parts lose their parents, and they are merged in the wrong place. And `mergeGeometries` returns `null` when the parts don't match. The crash that follows complains about `morphAttributes` and names nothing useful, so the function throws its own error first.
+The function refuses two kinds of part that would go wrong without a sound. A mesh with an array of materials disappears, because the merged geometry has no groups. A mirrored part, with a negative scale, comes out inside out. Parts that cast shadows are kept apart from those that don't.
+
+One detail cost real time to learn. The function removes the old parts itself, after it has read their positions. Written as `group.clear().add(...merge(parts))`, JavaScript clears the group first, the parts lose their parents, and they are merged in the wrong place. And `mergeGeometries` returns `null` when the parts don't match. The crash that follows complains about `morphAttributes` and names nothing useful, so the function throws its own error first.
 
 `Map.groupBy` needs a 2024 browser or Node 21. Fill a `Map` by hand for older ones.
 
@@ -142,6 +146,8 @@ export function batchParts(parts: Part[], material: THREE.Material) {
         material,
     );
     batch.frustumCulled = false;
+    batch.perObjectFrustumCulled = false;
+    batch.sortObjects = false;
     const ids = parts.map((part) => batch.addInstance(batch.addGeometry(part.geometry)));
     const pose = new THREE.Matrix4();
     return {
@@ -154,7 +160,9 @@ export function batchParts(parts: Part[], material: THREE.Material) {
 }
 ```
 
-Call `update()` before each render. The batch skips parts outside the view on its own, but it also keeps one sphere around everything, measured once. When parts can fly out of it, set `frustumCulled = false` on the batch. That turns off only the outer check.
+Call `update()` before each render. The batch also keeps one sphere around everything, measured once. When parts can fly out of it, set `frustumCulled = false` on the batch, which turns off only that outer check.
+
+The other two switches are about size. A batch sorts its parts and skips the ones out of view, again in every pass, and uploads the new order each time. That pays off with hundreds of parts and many out of view. With 49 parts, all in view, it ate most of what the batch had saved in JavaScript. Leave both on for a large batch, and time it.
 
 Every geometry in a batch needs the same attributes, and all of them or none need an index.
 
