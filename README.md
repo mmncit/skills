@@ -55,6 +55,10 @@ Start with [functional-architecture](functional-architecture/) for code shape or
 | [capture-intent](capture-intent/) | Write down why a change should exist before the spec |
 | [sdlc](sdlc/) | Run the lifecycle with the right agent, context and gate per phase |
 
+| Graphics | Purpose |
+|---|---|
+| [draw-calls](draw-calls/) | Cut draw calls in three.js, WebGL and WebGPU without changing the picture |
+
 ## Documentation
 
 - [Installation and version pinning](docs/installation.md)

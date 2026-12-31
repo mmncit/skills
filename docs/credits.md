@@ -4,6 +4,8 @@
 
 `policy-as-data` is based on Jay Freestone's [Ship the policy, not the code](https://www.jayfreestone.com/writing/share-the-policy-not-the-code).
 
+`draw-calls` is based on Dan Greenheck's [Draw calls: the silent killer](https://threejsroadmap.com/blog/draw-calls-the-silent-killer), restated in this repository's own words. Its README says what was added here.
+
 The design skills `architect`, `arena`, `interrogate`, `tdd`, `strong-typescript` and `no-comments` are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack), copyright (c) 2026 Lauren Tan and released under the MIT license, whose full text is in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md). The adaptations keep every multi-model step on Claude models and drop the parts that depend on one editor.
 
 Other ideas in the design skills are restated in this repository's own words, with nothing copied, and each skill's README says which came from where. They come from Matt Pocock's [skills](https://github.com/mattpocock/skills), which build on John Ousterhout's deep modules and "design it twice"; Addy Osmani's [agent-skills](https://github.com/addyosmani/agent-skills); and [rdf](https://github.com/rfxn/rdf) by R-fx Networks, which is also where the methods behind `fact-check`, `prune-tests` and `agent-context` come from.
