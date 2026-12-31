@@ -162,7 +162,9 @@ export function batchParts(parts: Part[], material: THREE.Material) {
 
 Call `update()` before each render. The batch also keeps one sphere around everything, measured once. When parts can fly out of it, set `frustumCulled = false` on the batch, which turns off only that outer check.
 
-The other two switches are about size. A batch sorts its parts and skips the ones out of view, again in every pass, and uploads the new order each time. That pays off with hundreds of parts and many out of view. With 49 parts, all in view, it ate most of what the batch had saved in JavaScript. Leave both on for a large batch, and time it.
+The other two switches are about size. A batch sorts its parts and skips the ones out of view, again in every pass, and uploads the new order each time. That pays off with hundreds of parts and many out of view. With 49 parts, all in view, it ate most of what the batch had saved in JavaScript.
+
+A batch suits many simple parts. In a test with shadows, 1,000 small spheres went from 4.5 ms a frame to 2.3. With 49 spheres the saving was half a millisecond while they were coarse, and close to nothing once they had 230,000 corners between them, because every corner looks up its part's position in a texture.
 
 Every geometry in a batch needs the same attributes, and all of them or none need an index.
 

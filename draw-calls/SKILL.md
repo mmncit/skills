@@ -38,7 +38,7 @@ function frame() {
 }
 ```
 
-Reset it by hand like this and both are right. Then multiply before you go on. A plain crate cost about 1.3 microseconds a call with `WebGLRenderer` and 3.3 with `WebGPURenderer`, on one laptop. There, 150 calls come to a fifth of a millisecond, and 5,000 use up most of a frame at 60 a second. Expect a skinned character to cost more than a crate and a phone more than a laptop, and measure your own price: draw the same thing N times separately and once as an instance, and divide.
+Reset it by hand like this and both are right. Then multiply before you go on. A plain crate cost about 1 microsecond a call with `WebGLRenderer` and 2 to 3 with `WebGPURenderer`, on one laptop, and more when the laptop was busy. At that price 150 calls come to less than half a millisecond, and 5,000 to between 5 and 15, out of the 16.7 a frame has at 60 a second. Expect a skinned character to cost more than a crate and a phone more than a laptop, and measure your own price: draw the same thing N times separately and once as an instance, and divide.
 
 The total says there may be a problem. Only a breakdown says whose. `references/counting.md` has a counter that groups calls by pass and by object, works on a page you can't edit, and shows how to compare frame times and pictures fairly.
 
@@ -81,7 +81,7 @@ An array of materials is one call per group, so a box with six materials is six 
 
 `BatchedMesh` holds many shapes with one material, and each instance keeps its own matrix, visibility and ray hits. It is the answer for a machine that comes apart, or debris.
 
-It has a cost too. By default it sorts and culls its parts again in every pass and uploads the result. With a few dozen parts that are always in view, set `sortObjects` and `perObjectFrustumCulled` to false. Even then, a toy car in 49 parts went from 150 calls to 10 and its frame time stayed where it was.
+It has a cost too. By default it sorts and culls its parts again in every pass and uploads the result. With a few dozen parts that are always in view, set `sortObjects` and `perObjectFrustumCulled` to false. It also looks up every corner's part in a texture, in each pass, so a few detailed parts gain nothing. A toy car in 49 parts went from about 150 calls to 13 and got no faster. A thousand simple parts took half the time.
 
 Know what it saves. On WebGL it is one multi-draw call, which the browser's graphics layer unrolls into ordinary draws: JavaScript gets cheaper and the GPU does the same work. Firefox has no multi-draw, so three.js loops there. `WebGPURenderer` loops as well. Newer releases (seen in r187) join neighbours of the same shape.
 
@@ -111,7 +111,7 @@ Sharing a material is worth doing and removes no calls. It only makes merging an
 
 1. Count again, by pass.
 2. Compare the picture with the frozen screenshot, pixel by pixel. Unit tests don't notice a missing object. On one of the scenes behind this skill, a merge made the main prop vanish from the player's hand while all 556 tests passed.
-3. Time old and new, one page at a time. A lower count is not a faster frame. A city scene here went from about 150 calls to 3 with an identical picture and the same frame time, because 150 simple calls had cost almost nothing.
+3. Time old and new, one page at a time. A lower count is not a faster frame. A city scene here went from about 150 calls to 3 with an identical picture and was no faster, because 150 simple calls had cost almost nothing. When that happens, keep the simpler code.
 
 Report the calls and the milliseconds together, also when the milliseconds didn't move.
 
