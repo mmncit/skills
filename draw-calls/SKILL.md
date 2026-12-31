@@ -81,7 +81,7 @@ An array of materials is one call per group, so a box with six materials is six 
 
 `BatchedMesh` holds many shapes with one material, and each instance keeps its own matrix, visibility and ray hits. It is the answer for a machine that comes apart, or debris.
 
-It has a cost too. By default it sorts and culls its parts again in every pass and uploads the result. With a few dozen parts that are always in view, set `sortObjects` and `perObjectFrustumCulled` to false. It also looks up every corner's part in a texture, in each pass, so a few detailed parts gain little. A toy car in 49 parts went from about 150 calls to 13 and saved 0.1 to 0.3 ms a frame in three rounds of timing, and nothing in a fourth. A thousand simple parts took half the time.
+It has a cost too. By default it sorts and culls its parts again in every pass and uploads the result. With a few dozen parts that are always in view, set `sortObjects` and `perObjectFrustumCulled` to false. It also looks up every corner's part in a texture, in each pass, so a few detailed parts gain little. A toy car in 49 parts went from about 150 calls to 13 and saved 0.1 to 0.3 ms a frame in three rounds of timing and lost 0.5 ms in a fourth. A thousand simple parts took half the time.
 
 Know what it saves. On WebGL it is one multi-draw call, which the browser's graphics layer unrolls into ordinary draws: JavaScript gets cheaper and the GPU does the same work. Firefox has no multi-draw, so three.js loops there. `WebGPURenderer` loops as well. Newer releases (seen in r187) join neighbours of the same shape.
 
