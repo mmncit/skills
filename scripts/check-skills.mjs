@@ -35,6 +35,7 @@ const FAMILIES = {
     "capture-intent": "architect",
     sdlc: "architect",
     "react-state": null,
+    "draw-calls": null,
   },
 };
 const DOORS = new Set([FAMILIES.defaultDoor, ...Object.values(FAMILIES.doorOf).filter((door) => door !== null)]);

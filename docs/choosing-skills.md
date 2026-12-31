@@ -45,3 +45,5 @@ The design skills overlap in a different way. Most of them hand some of the work
 `corrections-to-checks` picks up where `agent-context` stops. `agent-context` decides where a fact belongs and says a rule the code can enforce belongs in the code. `corrections-to-checks` is how the rule gets there: state the correction as something true or false, pick the cheapest mechanism that can fail, see it fail, and delete the line it replaces. `no-comments` does the same for a rule that only a comment was guarding.
 
 `arena` and `interrogate` use Claude models only, Fable, Opus and Sonnet, so their judges and adversaries cannot come from another vendor. Each compensates in its own way: the arena's judge is blinded to which model wrote what, and each adversary gets a different line of attack.
+
+`draw-calls` stands apart from both families, because it is about one kind of program and not about code in general. It applies when a three.js, WebGL or WebGPU scene is slow because of how many objects it draws. It ends with a picture comparison, and `proof-of-done` covers playing the scene afterwards.

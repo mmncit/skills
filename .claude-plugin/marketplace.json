@@ -21,6 +21,7 @@
         "./corrections-to-checks",
         "./discriminated-unions",
         "./domain-functors",
+        "./draw-calls",
         "./effects-as-values",
         "./entity-factory",
         "./fact-check",
