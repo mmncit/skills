@@ -33,7 +33,7 @@ A 3D scene that is slow with few triangles · a frame rate that falls as objects
 
 If the frame gets much faster in a small window, the GPU is busy with pixels and fewer calls will change nothing. A scene with a few hundred simple calls on a desktop has little to win, and merged code is harder to edit. Parts that are edited one at a time, overlap while transparent, or belong to a map library that manages its own tiles should stay as they are.
 
-A lower count isn't always a faster frame, and the skill says so with a measured case: one city scene went from about 150 calls to 3 and was no faster. Multiply the calls by what one of them costs before you start.
+A lower count isn't always a faster frame, and the skill says so with a measured case: one city scene went from about 150 calls to 3 and wasn't reliably faster. Multiply the calls by what one of them costs before you start.
 
 ## Siblings
 
